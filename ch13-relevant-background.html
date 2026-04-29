@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Relevant Background and Reference Material – Volume-II-Context-and-Prompt-Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch14-examples-demonstrations.html" rel="next">
+<link href="./ch12-instruction-failure.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13-relevant-background.html">Part IV — Context Assembly and Output Contracts</a></li><li class="breadcrumb-item"><a href="./ch13-relevant-background.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume-II-Context-and-Prompt-Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Context as Working World</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-context-before-prompt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Context Before Prompt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-model-sees-only-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-context-boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-context-contract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Task Framing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-intention-to-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-task-types-and-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Task Types and Task Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-goal-input-constraint-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Goal, Input, Constraint, and Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-ambiguity-underspecification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Instruction Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-instructions-behavioral-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-roles-perspectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-constraints-guardrails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-instruction-failure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Context Assembly and Output Contracts</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-relevant-background.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-examples-demonstrations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-context-ordering-salience.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-output-contracts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Multi-Turn Interaction and Failure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-multi-turn-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-prompt-failure-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction-the-gatekeeping-problem-of-context" id="toc-introduction-the-gatekeeping-problem-of-context" class="nav-link active" data-scroll-target="#introduction-the-gatekeeping-problem-of-context"><span class="header-section-number">14.1</span> Introduction: The Gatekeeping Problem of Context</a></li>
+  <li><a href="#selection-criteria-relevance-recency-and-specificity" id="toc-selection-criteria-relevance-recency-and-specificity" class="nav-link" data-scroll-target="#selection-criteria-relevance-recency-and-specificity"><span class="header-section-number">14.2</span> Selection Criteria: Relevance, Recency, and Specificity</a></li>
+  <li><a href="#packaging-strategies-structured-vs.-narrative" id="toc-packaging-strategies-structured-vs.-narrative" class="nav-link" data-scroll-target="#packaging-strategies-structured-vs.-narrative"><span class="header-section-number">14.3</span> Packaging Strategies: Structured vs.&nbsp;Narrative</a></li>
+  <li><a href="#condensed-vs.-detailed-reference-material" id="toc-condensed-vs.-detailed-reference-material" class="nav-link" data-scroll-target="#condensed-vs.-detailed-reference-material"><span class="header-section-number">14.4</span> Condensed vs.&nbsp;Detailed Reference Material</a></li>
+  <li><a href="#reference-material-placement-and-utilization-effects" id="toc-reference-material-placement-and-utilization-effects" class="nav-link" data-scroll-target="#reference-material-placement-and-utilization-effects"><span class="header-section-number">14.5</span> Reference Material Placement and Utilization Effects</a></li>
+  <li><a href="#managing-large-reference-documents-within-context-limits" id="toc-managing-large-reference-documents-within-context-limits" class="nav-link" data-scroll-target="#managing-large-reference-documents-within-context-limits"><span class="header-section-number">14.6</span> Managing Large Reference Documents Within Context Limits</a></li>
+  <li><a href="#labeling-and-signposting-for-model-retrieval" id="toc-labeling-and-signposting-for-model-retrieval" class="nav-link" data-scroll-target="#labeling-and-signposting-for-model-retrieval"><span class="header-section-number">14.7</span> Labeling and Signposting for Model Retrieval</a></li>
+  <li><a href="#avoiding-common-background-pitfalls" id="toc-avoiding-common-background-pitfalls" class="nav-link" data-scroll-target="#avoiding-common-background-pitfalls"><span class="header-section-number">14.8</span> Avoiding Common Background Pitfalls</a></li>
+  <li><a href="#conclusion-background-as-scaffold-not-crutch" id="toc-conclusion-background-as-scaffold-not-crutch" class="nav-link" data-scroll-target="#conclusion-background-as-scaffold-not-crutch"><span class="header-section-number">14.9</span> Conclusion: Background as Scaffold, Not Crutch</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13-relevant-background.html">Part IV — Context Assembly and Output Contracts</a></li><li class="breadcrumb-item"><a href="./ch13-relevant-background.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ch13" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction-the-gatekeeping-problem-of-context" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="introduction-the-gatekeeping-problem-of-context"><span class="header-section-number">14.1</span> Introduction: The Gatekeeping Problem of Context</h2>
+<p>Every prompt operates on a fundamental asymmetry: the model knows an enormous amount about language, patterns, and world knowledge, but it knows nothing about <em>your specific situation</em>. Bridging that gap requires selecting, packaging, and positioning background information so the model can act on it effectively. This chapter examines how to make those decisions systematically.</p>
+<p>The core challenge of background information is not scarcity but selection. Modern LLMs have context windows ranging from 8K to 200K tokens and beyond, yet the limiting factor is rarely the raw capacity of the window. It is the model’s ability to effectively utilize the information placed within it. A prompt stuffed with every potentially relevant document will perform worse than a prompt that carefully curates a smaller set of high-signal references. The art of background assembly is therefore a practice of ruthless curation guided by clear criteria.</p>
+</section>
+<section id="selection-criteria-relevance-recency-and-specificity" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="selection-criteria-relevance-recency-and-specificity"><span class="header-section-number">14.2</span> Selection Criteria: Relevance, Recency, and Specificity</h2>
+<p>Not all information deserves a place in context. Three criteria should govern every inclusion decision.</p>
+<p><strong>Relevance</strong> is the most obvious but also the most easily abused filter. Information is relevant when it directly informs the task at hand — when the model would produce a materially different (and better) output if it had that information versus if it did not. A useful heuristic is the <em>counterfactual test</em>: if you removed this piece of information, would the model’s output degrade in a meaningful way? If the answer is no, that information may not be relevant enough to justify its token cost.</p>
+<p>Relevance operates at multiple granularities. At the coarse level, entire documents may be relevant or irrelevant. At the fine level, specific paragraphs, data points, or examples within a document may carry the signal while the rest is noise. The best background packaging extracts the signal and discards the container.</p>
+<p><strong>Recency</strong> matters because models have training cutoffs and because the world changes. A reference from 2022 about API best practices may be actively harmful if the API underwent a breaking change in 2023. For rapidly evolving domains — software libraries, regulatory frameworks, market data — recency can outweigh almost every other criterion. When possible, include publication dates alongside references so the model can calibrate its reliance on the information.</p>
+<p><strong>Specificity</strong> is the criterion most often violated. Generic background information (“here is a general overview of machine learning”) provides little value because the model already knows it from training. Specificity means information that the model could <em>not</em> have seen in training — your internal style guide, your codebase conventions, your data schema, your project’s unique constraints. The more specific the background, the more leverage it provides. Generic background is often worse than no background because it consumes tokens without adding usable signal.</p>
+</section>
+<section id="packaging-strategies-structured-vs.-narrative" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="packaging-strategies-structured-vs.-narrative"><span class="header-section-number">14.3</span> Packaging Strategies: Structured vs.&nbsp;Narrative</h2>
+<p>Once you have selected the right information, you must decide how to package it. Two broad strategies exist, each with distinct trade-offs.</p>
+<p><strong>Structured packaging</strong> presents background as organized data: tables, key-value pairs, bullet lists, JSON blocks, or schemas. This format excels when the information is factual, enumerable, and needs to be referenced precisely. A style guide presented as a structured list is easier for the model to consult than one embedded in prose. A data schema formatted as a code block can be parsed and applied more reliably than one described in paragraphs.</p>
+<p>Structured packaging also facilitates retrieval. When the model needs to look up a specific rule or value, a structured format with clear labels and consistent syntax reduces the cognitive load of locating the relevant information within context. This is especially important in long prompts where the background section may span hundreds of lines.</p>
+<p><strong>Narrative packaging</strong> presents background as natural language explanation: a summary of the project, a description of the problem context, a story about how the codebase evolved. This format excels when the information is relational, contextual, or requires understanding of nuance. Narrative packaging helps the model build a mental model of the situation rather than simply retrieve discrete facts.</p>
+<p>The two strategies are not mutually exclusive. The most effective background sections often combine both: a brief narrative introduction that establishes context and reasoning, followed by structured reference material that the model can consult as needed. The narrative provides the frame; the structure provides the lookup table.</p>
+</section>
+<section id="condensed-vs.-detailed-reference-material" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="condensed-vs.-detailed-reference-material"><span class="header-section-number">14.4</span> Condensed vs.&nbsp;Detailed Reference Material</h2>
+<p>A perennial tension in prompt design is how much detail to include. The answer depends on the nature of the task and the cost of errors.</p>
+<p><strong>Condensed references</strong> are summaries, abstractions, or high-level rules. They are token-efficient and reduce cognitive load on the model. A condensed style guide might say “Follow Google’s Python style guide unless otherwise noted in our custom rules below.” Condensed references work well when the model already has reasonable knowledge of the domain and needs only orientation, not exhaustive instruction.</p>
+<p><strong>Detailed references</strong> include the full text of policies, complete data schemas, verbatim excerpts from documentation, or exhaustive lists of rules. They are token-expensive but reduce the risk of the model filling gaps with incorrect assumptions. Detailed references work well when precision is paramount — legal documents, regulatory compliance, financial calculations, or safety-critical systems.</p>
+<p>The choice between condensed and detailed should be guided by the <em>ambiguity tolerance</em> of the task. High-ambiguity-tolerance tasks (creative writing, brainstorming, exploratory analysis) can use condensed references. Low-ambiguity-tolerance tasks (code generation with specific APIs, document formatting to exact specifications, quantitative analysis) benefit from detailed references.</p>
+<p>A pragmatic middle ground is the <strong>progressive disclosure</strong> pattern: begin with a condensed summary, then provide detailed reference material in a clearly labeled section that the model can refer to when needed. This gives the model a lightweight orientation while keeping detailed information available for verification.</p>
+</section>
+<section id="reference-material-placement-and-utilization-effects" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="reference-material-placement-and-utilization-effects"><span class="header-section-number">14.5</span> Reference Material Placement and Utilization Effects</h2>
+<p>Where you place background information matters as much as what you include. Research on LLM attention patterns and positional bias suggests several practical guidelines.</p>
+<p><strong>Early placement</strong> (near the beginning of the prompt, after the system instruction but before the task specification) is generally optimal for reference material that the model needs to apply throughout the entire response. Early placement gives the model time to “absorb” the information before it begins generating output. However, very long background sections placed early can push the task instruction beyond the model’s effective attention zone.</p>
+<p><strong>Just-in-time placement</strong> situates reference material immediately before the section where it is needed. For example, if a prompt asks the model to perform three different analysis tasks, each with its own reference data, placing each reference adjacent to its corresponding task reduces cross-contamination and improves precision. This pattern works well for multi-part prompts where different sections require different background knowledge.</p>
+<p><strong>Appendix placement</strong> puts detailed reference material at the very end of the prompt, with inline references calling attention to specific sections. This works best when the reference material is extensive and consulted only occasionally. The inline references act as signposts: “Use the data schema provided in Appendix A: Schema Definitions to validate your output.”</p>
+<p>Empirical evidence suggests that information placed near the beginning and end of the prompt receives disproportionate attention (a primacy and recency effect analogous to human cognition). Critical information should occupy these high-salience positions. Information that is merely contextual or supplementary can be placed in the middle or in an appendix section.</p>
+</section>
+<section id="managing-large-reference-documents-within-context-limits" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="managing-large-reference-documents-within-context-limits"><span class="header-section-number">14.6</span> Managing Large Reference Documents Within Context Limits</h2>
+<p>When reference material exceeds the available context window, you face a genuine architectural challenge. Several strategies can help.</p>
+<p><strong>Chunking and retrieval</strong> breaks large documents into smaller pieces and includes only the most relevant chunks. This requires a retrieval mechanism — either manual selection (the prompt author chooses the most relevant sections) or automated embedding-based retrieval (a RAG-style approach where the system fetches relevant chunks at query time). For static prompts, manual chunking is more reliable because the author can exercise judgment about what is truly needed.</p>
+<p><strong>Progressive summarization</strong> creates a multi-level summary: a one-paragraph abstract, a one-page executive summary, and the full document. The prompt includes the abstract (or executive summary) by default, and the model is instructed to request the full document if needed. This pattern works well in multi-turn interactions where the initial response is scoping and subsequent turns dive deeper.</p>
+<p><strong>Instruction-level compression</strong> rewrites the reference material as compressed instructions rather than raw content. Instead of including a 200-line style guide verbatim, you distill it into 20 specific rules written in imperative form (“Rule 1: Use two-space indentation. Rule 2: Maximum line length is 100 characters.”). This transforms reference material from passive content into active instructions, often achieving dramatic token savings while improving model compliance.</p>
+<p><strong>Selective inclusion</strong> is the simplest but most effective strategy: include only what the model strictly needs to complete the immediate task. This requires resisting the temptation to include “nice to have” information. Every token spent on background is a token not available for reasoning, output, or further instruction. Be ruthless.</p>
+</section>
+<section id="labeling-and-signposting-for-model-retrieval" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="labeling-and-signposting-for-model-retrieval"><span class="header-section-number">14.7</span> Labeling and Signposting for Model Retrieval</h2>
+<p>The way you label background information directly affects how well the model can use it. Careful signposting turns a wall of text into a navigable reference system.</p>
+<p><strong>Consistent labeling conventions</strong> establish a predictable structure. Use the same heading hierarchy, the same formatting for code blocks, the same label prefixes for different types of information. A model that can predict where to find style rules (always under a heading “Style Rules”) will find them faster and more reliably than one that must search through unstructured text.</p>
+<p><strong>Cross-references</strong> within the prompt help the model connect related pieces of information. “See §Reference Data for the complete schema” is more useful than simply placing the schema somewhere in the prompt and hoping the model finds it. Explicit cross-references reduce the chance that the model overlooks relevant information.</p>
+<p><strong>Key-value signposts</strong> label discrete pieces of information with clear identifiers. For example:</p>
+<pre><code>[SCHEMA: user_profile]
+- id: integer (primary key)
+- name: string (max 100 chars)
+- email: string (unique)
+- role: enum [admin, editor, viewer]</code></pre>
+<p>This format allows the model to quickly locate the schema when needed, and the consistent prefix <code>[SCHEMA:]</code> acts as a retrieval cue.</p>
+<p><strong>Summary tables</strong> at the beginning of a reference section can provide a roadmap of what is available. A table of contents for the background section helps the model decide where to look for specific information without reading the entire section linearly.</p>
+</section>
+<section id="avoiding-common-background-pitfalls" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="avoiding-common-background-pitfalls"><span class="header-section-number">14.8</span> Avoiding Common Background Pitfalls</h2>
+<p>Several recurring mistakes undermine the effectiveness of background information.</p>
+<p><strong>The information dump</strong> occurs when a prompt includes every potentially relevant document without curation. The result is context overload: the model cannot distinguish signal from noise and either misses critical information or produces generic output that ignores the background entirely.</p>
+<p><strong>The buried lede</strong> occurs when the most important piece of background information is placed in the middle of a long section, surrounded by less important context. The model may miss it entirely due to positional attention biases. Always place the most critical information in high-salience positions.</p>
+<p><strong>The contradiction trap</strong> occurs when background information contradicts itself — either explicitly (two rules that conflict) or implicitly (a general rule and a specific exception). Models are poor at detecting contradictions in context, especially when the contradictory statements are separated by distance. Before including background material, audit it for internal consistency.</p>
+<p><strong>The assumption mismatch</strong> occurs when the background assumes knowledge or context that the model does not have. A reference that says “as discussed in the previous meeting” is useless if the model has no record of that meeting. Background information should be self-contained or should include explicit links to its prerequisites.</p>
+</section>
+<section id="conclusion-background-as-scaffold-not-crutch" class="level2" data-number="14.9">
+<h2 data-number="14.9" class="anchored" data-anchor-id="conclusion-background-as-scaffold-not-crutch"><span class="header-section-number">14.9</span> Conclusion: Background as Scaffold, Not Crutch</h2>
+<p>Relevant background information is the scaffolding that enables a model to perform specialized tasks it was not specifically trained for. When selected carefully, packaged appropriately, and positioned strategically, background material dramatically expands the range and quality of tasks a prompt can accomplish.</p>
+<p>But background is a scaffold, not a crutch. A prompt that requires excessive background to function may be a sign that the task itself is poorly structured or that the model is being asked to operate too far outside its capabilities. The best prompts use background sparingly, targeting specific gaps in the model’s knowledge rather than attempting to rebuild the model’s understanding from scratch.</p>
+<p>In the next chapter, we examine a special category of background material: examples and demonstrations. Examples are more than just reference material — they actively shape the model’s output through the mechanism of in-context learning, and they deserve their own dedicated design principles.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch12-instruction-failure.html" class="pagination-link" aria-label="Chapter 12: Instruction Failure">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch14-examples-demonstrations.html" class="pagination-link" aria-label="Examples and Demonstrations">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

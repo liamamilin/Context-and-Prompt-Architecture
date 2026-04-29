@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; Prompt and Context Failure Modes – Volume-II-Context-and-Prompt-Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./summary.html" rel="next">
+<link href="./ch17-multi-turn-refinement.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch17-multi-turn-refinement.html">Part V — Multi-Turn Interaction and Failure</a></li><li class="breadcrumb-item"><a href="./ch18-prompt-failure-modes.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume-II-Context-and-Prompt-Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Context as Working World</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-context-before-prompt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Context Before Prompt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-model-sees-only-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-context-boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-context-contract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Task Framing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-intention-to-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-task-types-and-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Task Types and Task Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-goal-input-constraint-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Goal, Input, Constraint, and Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-ambiguity-underspecification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Instruction Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-instructions-behavioral-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-roles-perspectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-constraints-guardrails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-instruction-failure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Context Assembly and Output Contracts</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-relevant-background.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-examples-demonstrations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-context-ordering-salience.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-output-contracts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Multi-Turn Interaction and Failure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-multi-turn-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-prompt-failure-modes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction-when-prompts-fail" id="toc-introduction-when-prompts-fail" class="nav-link active" data-scroll-target="#introduction-when-prompts-fail"><span class="header-section-number">19.1</span> Introduction: When Prompts Fail</a></li>
+  <li><a href="#taxonomy-of-failure-modes" id="toc-taxonomy-of-failure-modes" class="nav-link" data-scroll-target="#taxonomy-of-failure-modes"><span class="header-section-number">19.2</span> Taxonomy of Failure Modes</a></li>
+  <li><a href="#ambiguity-the-universal-failure-mode" id="toc-ambiguity-the-universal-failure-mode" class="nav-link" data-scroll-target="#ambiguity-the-universal-failure-mode"><span class="header-section-number">19.3</span> Ambiguity: The Universal Failure Mode</a></li>
+  <li><a href="#context-contamination-leakage-across-boundaries" id="toc-context-contamination-leakage-across-boundaries" class="nav-link" data-scroll-target="#context-contamination-leakage-across-boundaries"><span class="header-section-number">19.4</span> Context Contamination: Leakage Across Boundaries</a></li>
+  <li><a href="#instruction-conflict-when-directives-collide" id="toc-instruction-conflict-when-directives-collide" class="nav-link" data-scroll-target="#instruction-conflict-when-directives-collide"><span class="header-section-number">19.5</span> Instruction Conflict: When Directives Collide</a></li>
+  <li><a href="#overprompting-the-paradox-of-too-much-control" id="toc-overprompting-the-paradox-of-too-much-control" class="nav-link" data-scroll-target="#overprompting-the-paradox-of-too-much-control"><span class="header-section-number">19.6</span> Overprompting: The Paradox of Too Much Control</a></li>
+  <li><a href="#the-illusion-of-control-when-precision-isnt-enough" id="toc-the-illusion-of-control-when-precision-isnt-enough" class="nav-link" data-scroll-target="#the-illusion-of-control-when-precision-isnt-enough"><span class="header-section-number">19.7</span> The Illusion of Control: When Precision Isn’t Enough</a></li>
+  <li><a href="#diagnosing-failures-systematically" id="toc-diagnosing-failures-systematically" class="nav-link" data-scroll-target="#diagnosing-failures-systematically"><span class="header-section-number">19.8</span> Diagnosing Failures Systematically</a></li>
+  <li><a href="#building-prompts-that-degrade-gracefully" id="toc-building-prompts-that-degrade-gracefully" class="nav-link" data-scroll-target="#building-prompts-that-degrade-gracefully"><span class="header-section-number">19.9</span> Building Prompts That Degrade Gracefully</a></li>
+  <li><a href="#conclusion-failure-as-information" id="toc-conclusion-failure-as-information" class="nav-link" data-scroll-target="#conclusion-failure-as-information"><span class="header-section-number">19.10</span> Conclusion: Failure as Information</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch17-multi-turn-refinement.html">Part V — Multi-Turn Interaction and Failure</a></li><li class="breadcrumb-item"><a href="./ch18-prompt-failure-modes.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ch18" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction-when-prompts-fail" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="introduction-when-prompts-fail"><span class="header-section-number">19.1</span> Introduction: When Prompts Fail</h2>
+<p>Despite careful design, prompts fail. They produce wrong answers, ignore instructions, contradict themselves, or generate output that is subtly but systematically flawed. Understanding <em>how</em> prompts fail is as important as understanding how they succeed. This chapter provides a comprehensive taxonomy of prompt and context failure modes, along with diagnostic techniques and preventive strategies.</p>
+<p>A failure mode is a specific pattern of breakdown that recurs across different prompts and models. By recognizing these patterns, you can diagnose failures more quickly, design prompts that are resistant to common failure modes, and build systems that degrade gracefully when failures occur.</p>
+</section>
+<section id="taxonomy-of-failure-modes" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="taxonomy-of-failure-modes"><span class="header-section-number">19.2</span> Taxonomy of Failure Modes</h2>
+<p>Prompt failures can be organized into five families, each with distinct causes and characteristics.</p>
+<p><strong>Ambiguity failures</strong> arise when the prompt does not specify the task with sufficient precision. The model makes reasonable but incorrect assumptions about what is wanted. These failures are the most common and often the easiest to fix — once identified.</p>
+<p><strong>Contamination failures</strong> occur when information from one part of the context leaks into or interferes with another part. This can happen across turns in multi-turn interactions, across examples in few-shot prompts, or across sections in complex prompts.</p>
+<p><strong>Instruction conflict failures</strong> arise when the prompt contains contradictory directives. The model cannot satisfy both instructions and either chooses one arbitrarily, tries to compromise in ways that satisfy neither, or produces incoherent output.</p>
+<p><strong>Overprompting failures</strong> occur when the prompt provides too many constraints, too much context, or too many examples, overwhelming the model and degrading output quality. These failures are counterintuitive because they result from <em>more</em> effort, not less.</p>
+<p><strong>Illusion of control failures</strong> occur when precise, detailed prompts still produce unpredictable or incorrect output. These failures reveal the fundamental limits of prompt engineering — the gap between specifying an instruction and ensuring compliance.</p>
+</section>
+<section id="ambiguity-the-universal-failure-mode" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="ambiguity-the-universal-failure-mode"><span class="header-section-number">19.3</span> Ambiguity: The Universal Failure Mode</h2>
+<p>Ambiguity is the most pervasive failure mode because natural language is inherently ambiguous, and models interpret language differently from humans.</p>
+<p><strong>Lexical ambiguity</strong> arises when a word or phrase has multiple meanings. “Set” has dozens of meanings in English. “Run” can mean operate, manage, execute, or flee. Models typically resolve lexical ambiguity through context, but if the context does not disambiguate, the wrong meaning may be chosen.</p>
+<p><strong>Syntactic ambiguity</strong> arises when the structure of a sentence allows multiple interpretations. “I saw the man with the telescope” can mean either that the man had a telescope or that I used a telescope to see the man. Syntactic ambiguity is particularly dangerous in instructions because different parse trees lead to different actions.</p>
+<p><strong>Scope ambiguity</strong> arises when it is unclear how far a constraint or instruction applies. “Format all responses in JSON. Use consistent naming conventions.” Does the JSON requirement apply to the naming convention instruction as well? Models often default to narrower interpretations, applying formatting constraints only to explicitly scoped sections.</p>
+<p><strong>Pragmatic ambiguity</strong> arises when the intended meaning depends on context, shared knowledge, or implicit assumptions. “Make it better” presupposes an understanding of what “better” means in this context. Models lack the shared context that would disambiguate such instructions.</p>
+<p><strong>Diagnosing ambiguity failures</strong> requires the counterfactual test: “If I were a different person reading this prompt, could I interpret it differently?” If the answer is yes, the prompt contains actionable ambiguity. A complementary technique is to ask the model to paraphrase the instruction back before executing it — if the paraphrase differs from your intent, ambiguity is present.</p>
+<p><strong>Preventive strategies</strong> include: using concrete examples rather than abstract descriptions, specifying what <em>not</em> to do as well as what to do, providing explicit scope markers for instructions, and asking the model to confirm its understanding before proceeding.</p>
+</section>
+<section id="context-contamination-leakage-across-boundaries" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="context-contamination-leakage-across-boundaries"><span class="header-section-number">19.4</span> Context Contamination: Leakage Across Boundaries</h2>
+<p>Context contamination occurs when information intended for one purpose leaks into or interferes with another purpose within the same context window.</p>
+<p><strong>Cross-example contamination</strong> in few-shot prompts occurs when patterns from one example influence the processing of another example. If the first few examples use a specific phrasing or structure, the model may continue that pattern even when the remaining examples should follow a different pattern. This is why example order matters and why diverse example sets are important.</p>
+<p><strong>System-to-task contamination</strong> occurs when information from the system prompt bleeds into the task-specific responses. A system prompt that specifies a persona (“You are a helpful assistant with expertise in biology”) can contaminate task-specific responses by causing the model to over-emphasize biological explanations even when answering non-biological questions. The solution is to clearly scope the system prompt’s influence and use explicit boundaries.</p>
+<p><strong>Cross-turn contamination</strong> in multi-turn interactions occurs when information from one turn affects the model’s processing of subsequent turns in unintended ways. A correction in turn 3 may cause the model to over-correct in turn 4. A particular example provided in turn 2 may continue to influence the model’s output pattern in turn 10. Mitigation strategies include explicit state resets, context pruning, and the reorientation techniques discussed in Chapter 17.</p>
+<p><strong>Format contamination</strong> occurs when the model applies formatting rules from one section to another section where they are inappropriate. If a few-shot example uses a specific markup style, the model may continue using that style even when the task specification calls for a different format.</p>
+<p><strong>Detecting contamination</strong> involves testing the prompt without the potentially contaminating elements. If removing the system prompt (or a section of it) changes the output in unexpected ways, contamination may be occurring. A/B testing with and without specific context elements is the most reliable detection method.</p>
+</section>
+<section id="instruction-conflict-when-directives-collide" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="instruction-conflict-when-directives-collide"><span class="header-section-number">19.5</span> Instruction Conflict: When Directives Collide</h2>
+<p>Instruction conflict is one of the most damaging failure modes because it creates impossible demands that the model cannot satisfy.</p>
+<p><strong>Explicit contradictions</strong> occur when two instructions directly conflict. “Be concise” followed by “Provide a comprehensive analysis” creates an impossible trade-off. The model may choose to prioritize one instruction over the other, but the choice is unpredictable. Explicit contradictions should be caught during prompt review and resolved before deployment.</p>
+<p><strong>Implicit contradictions</strong> are subtler. “Use technical language appropriate for domain experts” conflicts implicitly with “Ensure all explanations are accessible to non-technical stakeholders.” The conflict is not obvious on first reading because the two instructions apply to different aspects of the output, but they pull in opposite directions.</p>
+<p><strong>Priority contradictions</strong> arise when the prompt does not specify which instruction takes precedence. If a general rule (“Follow our style guide”) conflicts with a specific instruction (“Use imperative mood for all action items”), the model does not know which to follow. The solution is to explicitly define priority rules: “Specific instructions override general rules. When in doubt, follow the most specific instruction.”</p>
+<p><strong>Temporal contradictions</strong> occur when an instruction in an earlier turn conflicts with an instruction in a later turn. “Write a formal analysis” followed by “Make it more conversational” is not a contradiction per se, but it creates ambiguity about whether the original constraint (formal) still applies. The model may or may not revise its understanding of the full constraint set.</p>
+<p><strong>Resolving instruction conflicts</strong> requires a conflict resolution framework within the prompt: - Define a priority hierarchy (e.g., “Safety constraints override all other instructions”). - Include conflict resolution instructions (“If two instructions conflict, choose the one that prioritizes accuracy over conciseness”). - Test for conflicts systematically by reviewing the full instruction set as a whole, not instruction by instruction.</p>
+</section>
+<section id="overprompting-the-paradox-of-too-much-control" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="overprompting-the-paradox-of-too-much-control"><span class="header-section-number">19.6</span> Overprompting: The Paradox of Too Much Control</h2>
+<p>Overprompting is the counterintuitive failure mode where adding more instructions, more constraints, or more context degrades output quality.</p>
+<p><strong>Constraint saturation</strong> occurs when the model receives so many constraints that it cannot satisfy them all simultaneously. The result is often a “least offensive” output that satisfies none of the constraints well. Constraint saturation is characterized by outputs that are generic, hedging, or visibly struggling to accommodate conflicting requirements.</p>
+<p><strong>Cognitive load overflow</strong> occurs when the amount of instruction and context exceeds the model’s effective processing capacity. The model begins to “forget” earlier instructions as it processes later ones. Symptoms include the model violating instructions that were clearly specified early in the prompt but not repeated later.</p>
+<p><strong>Over-specification paralysis</strong> occurs when the model produces minimal output because it is afraid of violating any of the many constraints. This is similar to the “bystander effect” in psychology: as the number of constraints increases, the model becomes less confident about what it can safely produce and defaults to safer but less useful output.</p>
+<p><strong>The Goldilocks zone</strong> of instruction density is the range where there are enough constraints to guide the model effectively but not so many that they interfere with each other. Finding this zone requires systematic testing: start with minimal instructions and add constraints only as needed, testing after each addition.</p>
+<p><strong>Preventive strategies</strong> include: - Distinguishing between must-have and nice-to-have constraints. - Grouping related constraints to reduce their apparent number. - Using examples to communicate constraints implicitly rather than listing them explicitly. - Testing with and without constraint groups to measure their individual impact.</p>
+</section>
+<section id="the-illusion-of-control-when-precision-isnt-enough" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="the-illusion-of-control-when-precision-isnt-enough"><span class="header-section-number">19.7</span> The Illusion of Control: When Precision Isn’t Enough</h2>
+<p>The illusion of control is the most humbling failure mode for prompt engineers: the realization that even precise, detailed, well-structured prompts can fail for reasons that are not visible in the prompt itself.</p>
+<p><strong>Model stochasticity</strong> is the most fundamental limitation. LLMs are inherently non-deterministic. The same prompt can produce different outputs on different runs (even at temperature 0, due to floating-point arithmetic differences). Some fraction of outputs will be anomalous regardless of prompt quality.</p>
+<p><strong>Distributional mismatches</strong> occur when the model’s training distribution does not align with the task requirements. A model trained primarily on English text may perform poorly on tasks involving structured data, mathematical notation, or code. No amount of prompt engineering can fully overcome a fundamental distributional mismatch.</p>
+<p><strong>Emergent failures</strong> arise from the interaction of instructions that work individually but fail when combined. These failures are difficult to predict because they emerge from the specific combination of elements rather than from any single element. Comprehensive testing with diverse inputs is the only reliable detection method.</p>
+<p><strong>Capability boundaries</strong> represent tasks that models of a given capability level simply cannot perform reliably, regardless of prompt quality. Recognizing capability boundaries is important because it prevents wasted effort on prompt engineering that cannot succeed. “Can this model do this task at all?” is the first question to ask before investing in prompt optimization.</p>
+<p><strong>Accepting the illusion of control</strong> does not mean abandoning precision. It means building systems that account for model limitations: implementing validation and retry logic, using ensembles of model calls, designing human-in-the-loop review for critical outputs, and setting realistic expectations about what prompt engineering can achieve.</p>
+</section>
+<section id="diagnosing-failures-systematically" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="diagnosing-failures-systematically"><span class="header-section-number">19.8</span> Diagnosing Failures Systematically</h2>
+<p>When a prompt fails, systematic diagnosis is more efficient than trial-and-error tweaking.</p>
+<p><strong>The isolation method</strong> removes elements from the prompt one at a time to identify the source of the failure. If removing a section improves output quality, that section was likely causing contamination, overload, or conflict. If removing a section degrades output, that section was providing necessary guidance.</p>
+<p><strong>The decomposition method</strong> breaks the task into smaller sub-tasks and tests each separately. This identifies whether the failure is in understanding the task, applying specific rules, producing the correct format, or some other dimension.</p>
+<p><strong>The variation method</strong> tests the same prompt with multiple variations of the input to identify whether the failure is input-dependent or prompt-dependent. If the prompt fails on some inputs but succeeds on others, the failure may be in how the prompt handles edge cases or specific input features.</p>
+<p><strong>The baseline comparison</strong> tests the model with a minimal version of the prompt (just the core task, no examples, no constraints) to establish baseline performance. Comparing against the baseline reveals whether the additional elements are helping or hurting.</p>
+<p><strong>Error pattern analysis</strong> looks for patterns in the model’s errors. Does it always fail on the same type of input? Does it always violate the same constraint? Does it make errors in the same format? Error patterns point to specific prompt elements that need adjustment.</p>
+</section>
+<section id="building-prompts-that-degrade-gracefully" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="building-prompts-that-degrade-gracefully"><span class="header-section-number">19.9</span> Building Prompts That Degrade Gracefully</h2>
+<p>No prompt is fail-proof, but prompts can be designed to degrade gracefully rather than catastrophically.</p>
+<p><strong>Graceful degradation</strong> means that as the input moves away from the ideal case, output quality declines gradually rather than abruptly. A gracefully degrading prompt produces usable (if imperfect) output for edge cases and non-standard inputs, rather than completely failing.</p>
+<p><strong>Design principles for graceful degradation</strong> include: - <strong>Fallback outputs</strong>: Specify what the model should produce if it cannot complete the full task. “If you cannot generate a complete analysis, provide a partial analysis with an explanation of what is missing.” - <strong>Confidence signaling</strong>: Instruct the model to signal low confidence or uncertainty. “If you are unsure about any part of your output, indicate which parts and why.” - <strong>Explicit limitations</strong>: Include statements about what the model is not designed to do. “This prompt is designed for technical analysis of Python code. It may not perform well on other languages or non-code inputs.” - <strong>Input validation</strong>: Check that inputs meet the expected format and range before processing, with instructions for handling out-of-spec inputs.</p>
+<p><strong>Recovery strategies</strong> provide paths back to good performance after a failure: - “If the user indicates the output is incorrect, ask clarifying questions before regenerating.” - “If you detect conflicting instructions, flag the conflict and ask for clarification.” - “If the conversation has exceeded 10 turns, suggest a summary and reset.”</p>
+<p><strong>Testing for graceful degradation</strong> involves stress-testing the prompt with inputs that are incomplete, ambiguous, contradictory, or out-of-domain. The goal is not to eliminate all failures — that is impossible — but to ensure that failures are predictable, detectable, and recoverable.</p>
+</section>
+<section id="conclusion-failure-as-information" class="level2" data-number="19.10">
+<h2 data-number="19.10" class="anchored" data-anchor-id="conclusion-failure-as-information"><span class="header-section-number">19.10</span> Conclusion: Failure as Information</h2>
+<p>Prompt failures are not signs of incompetence. They are information about the gap between what the prompt communicates and what the model understands. Each failure reveals an assumption that was wrong, a constraint that was ambiguous, or a capability boundary that was not respected.</p>
+<p>The most effective prompt engineers treat failures as data. They maintain test suites of failing inputs. They categorize failures by type and track patterns. They iterate systematically, testing one hypothesis at a time. And they design for graceful degradation, knowing that some failures are inevitable and building systems that survive them.</p>
+<p>This book has taken you from the foundations of context as the model’s “working world,” through task framing, instruction architecture, context assembly, output contracts, and multi-turn interaction, to this final examination of failure modes. The journey reflects a single overarching principle: prompt engineering is not about controlling the model. It is about designing interactions that invite the model to perform at its best, while understanding and accommodating its limitations.</p>
+<p>Mastery comes not from never failing, but from failing systematically, learning from each failure, and building prompts that grow more robust with each iteration.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch17-multi-turn-refinement.html" class="pagination-link" aria-label="Multi-Turn Refinement and State Tracking">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./summary.html" class="pagination-link" aria-label="Summary">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

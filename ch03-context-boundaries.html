@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Context Boundaries and Context Budget – Volume-II-Context-and-Prompt-Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch04-context-contract.html" rel="next">
+<link href="./ch02-model-sees-only-context.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01-context-before-prompt.html">Part I — Context as Working World</a></li><li class="breadcrumb-item"><a href="./ch03-context-boundaries.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume-II-Context-and-Prompt-Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Context as Working World</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-context-before-prompt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Context Before Prompt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-model-sees-only-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-context-boundaries.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-context-contract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Task Framing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-intention-to-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-task-types-and-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Task Types and Task Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-goal-input-constraint-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Goal, Input, Constraint, and Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-ambiguity-underspecification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Instruction Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-instructions-behavioral-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-roles-perspectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-constraints-guardrails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-instruction-failure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Context Assembly and Output Contracts</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-relevant-background.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-examples-demonstrations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-context-ordering-salience.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-output-contracts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Multi-Turn Interaction and Failure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-multi-turn-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-prompt-failure-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-fundamental-constraint" id="toc-the-fundamental-constraint" class="nav-link active" data-scroll-target="#the-fundamental-constraint"><span class="header-section-number">4.1</span> The Fundamental Constraint</a></li>
+  <li><a href="#token-budgets-and-their-trade-offs" id="toc-token-budgets-and-their-trade-offs" class="nav-link" data-scroll-target="#token-budgets-and-their-trade-offs"><span class="header-section-number">4.2</span> Token Budgets and Their Trade-offs</a>
+  <ul class="collapse">
+  <li><a href="#trade-off-categories" id="toc-trade-off-categories" class="nav-link" data-scroll-target="#trade-off-categories"><span class="header-section-number">4.2.1</span> Trade-off Categories</a></li>
+  </ul></li>
+  <li><a href="#the-attention-mechanisms-recency-bias" id="toc-the-attention-mechanisms-recency-bias" class="nav-link" data-scroll-target="#the-attention-mechanisms-recency-bias"><span class="header-section-number">4.3</span> The Attention Mechanism’s Recency Bias</a>
+  <ul class="collapse">
+  <li><a href="#how-recency-bias-manifests" id="toc-how-recency-bias-manifests" class="nav-link" data-scroll-target="#how-recency-bias-manifests"><span class="header-section-number">4.3.1</span> How Recency Bias Manifests</a></li>
+  <li><a href="#practical-implications" id="toc-practical-implications" class="nav-link" data-scroll-target="#practical-implications"><span class="header-section-number">4.3.2</span> Practical Implications</a></li>
+  </ul></li>
+  <li><a href="#strategies-for-allocating-limited-context-budget" id="toc-strategies-for-allocating-limited-context-budget" class="nav-link" data-scroll-target="#strategies-for-allocating-limited-context-budget"><span class="header-section-number">4.4</span> Strategies for Allocating Limited Context Budget</a>
+  <ul class="collapse">
+  <li><a href="#tiered-context-allocation" id="toc-tiered-context-allocation" class="nav-link" data-scroll-target="#tiered-context-allocation"><span class="header-section-number">4.4.1</span> Tiered Context Allocation</a></li>
+  <li><a href="#the-progressive-disclosure-pattern" id="toc-the-progressive-disclosure-pattern" class="nav-link" data-scroll-target="#the-progressive-disclosure-pattern"><span class="header-section-number">4.4.2</span> The Progressive Disclosure Pattern</a></li>
+  <li><a href="#compression-and-summarization" id="toc-compression-and-summarization" class="nav-link" data-scroll-target="#compression-and-summarization"><span class="header-section-number">4.4.3</span> Compression and Summarization</a></li>
+  </ul></li>
+  <li><a href="#signal-to-noise-ratio-in-prompts" id="toc-signal-to-noise-ratio-in-prompts" class="nav-link" data-scroll-target="#signal-to-noise-ratio-in-prompts"><span class="header-section-number">4.5</span> Signal-to-Noise Ratio in Prompts</a>
+  <ul class="collapse">
+  <li><a href="#sources-of-noise" id="toc-sources-of-noise" class="nav-link" data-scroll-target="#sources-of-noise"><span class="header-section-number">4.5.1</span> Sources of Noise</a></li>
+  <li><a href="#measuring-and-improving-snr" id="toc-measuring-and-improving-snr" class="nav-link" data-scroll-target="#measuring-and-improving-snr"><span class="header-section-number">4.5.2</span> Measuring and Improving SNR</a></li>
+  </ul></li>
+  <li><a href="#ordering-effects-structure-as-signal" id="toc-ordering-effects-structure-as-signal" class="nav-link" data-scroll-target="#ordering-effects-structure-as-signal"><span class="header-section-number">4.6</span> Ordering Effects: Structure as Signal</a>
+  <ul class="collapse">
+  <li><a href="#the-primacy-recency-spectrum" id="toc-the-primacy-recency-spectrum" class="nav-link" data-scroll-target="#the-primacy-recency-spectrum"><span class="header-section-number">4.6.1</span> The Primacy-Recency Spectrum</a></li>
+  <li><a href="#ordering-principles" id="toc-ordering-principles" class="nav-link" data-scroll-target="#ordering-principles"><span class="header-section-number">4.6.2</span> Ordering Principles</a></li>
+  </ul></li>
+  <li><a href="#context-dilution-and-quality-degradation" id="toc-context-dilution-and-quality-degradation" class="nav-link" data-scroll-target="#context-dilution-and-quality-degradation"><span class="header-section-number">4.7</span> Context Dilution and Quality Degradation</a>
+  <ul class="collapse">
+  <li><a href="#signs-of-context-dilution" id="toc-signs-of-context-dilution" class="nav-link" data-scroll-target="#signs-of-context-dilution"><span class="header-section-number">4.7.1</span> Signs of Context Dilution</a></li>
+  <li><a href="#the-optimal-context-size" id="toc-the-optimal-context-size" class="nav-link" data-scroll-target="#the-optimal-context-size"><span class="header-section-number">4.7.2</span> The Optimal Context Size</a></li>
+  </ul></li>
+  <li><a href="#practical-techniques-for-context-budget-management" id="toc-practical-techniques-for-context-budget-management" class="nav-link" data-scroll-target="#practical-techniques-for-context-budget-management"><span class="header-section-number">4.8</span> Practical Techniques for Context Budget Management</a>
+  <ul class="collapse">
+  <li><a href="#technique-1-the-context-budget-worksheet" id="toc-technique-1-the-context-budget-worksheet" class="nav-link" data-scroll-target="#technique-1-the-context-budget-worksheet"><span class="header-section-number">4.8.1</span> Technique 1: The Context Budget Worksheet</a></li>
+  <li><a href="#technique-2-the-token-audit" id="toc-technique-2-the-token-audit" class="nav-link" data-scroll-target="#technique-2-the-token-audit"><span class="header-section-number">4.8.2</span> Technique 2: The Token Audit</a></li>
+  <li><a href="#technique-3-dynamic-context-management" id="toc-technique-3-dynamic-context-management" class="nav-link" data-scroll-target="#technique-3-dynamic-context-management"><span class="header-section-number">4.8.3</span> Technique 3: Dynamic Context Management</a></li>
+  <li><a href="#technique-4-the-one-paragraph-rule" id="toc-technique-4-the-one-paragraph-rule" class="nav-link" data-scroll-target="#technique-4-the-one-paragraph-rule"><span class="header-section-number">4.8.4</span> Technique 4: The “One Paragraph” Rule</a></li>
+  </ul></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">4.9</span> Key Takeaways</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01-context-before-prompt.html">Part I — Context as Working World</a></li><li class="breadcrumb-item"><a href="./ch03-context-boundaries.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ch03" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-fundamental-constraint" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="the-fundamental-constraint"><span class="header-section-number">4.1</span> The Fundamental Constraint</h2>
+<p>Every interaction with a language model operates under a hard constraint: the context window has a fixed size. Whether you are working with a model that supports 4,096 tokens, 32,768 tokens, 128,000 tokens, or more, the limit is absolute. You cannot exceed it. This constraint is not a minor technical detail — it is the single most important design parameter in prompt architecture.</p>
+<p>This chapter examines the practical implications of context boundaries. We will explore token budgets and their trade-offs, the attention mechanism’s recency bias, strategies for allocating limited contextual resources, signal-to-noise ratio in prompts, ordering effects, and the degradation that occurs when context is diluted. The goal is to equip you with a framework for making optimal decisions about what to include, what to exclude, and how to organize what remains.</p>
+</section>
+<section id="token-budgets-and-their-trade-offs" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="token-budgets-and-their-trade-offs"><span class="header-section-number">4.2</span> Token Budgets and Their Trade-offs</h2>
+<p>A context window of N tokens is not N tokens of usable space. Several factors reduce the effective budget:</p>
+<ol type="1">
+<li><strong>Overhead tokens</strong>: System prompts, role definitions, formatting, and structural elements consume tokens before any task-specific content is added.</li>
+<li><strong>Safety tokens</strong>: Guardrails, content policies, and moderation instructions consume context space.</li>
+<li><strong>Output allocation</strong>: The model needs tokens to generate its response. In many implementations, the context window is shared between input and output, meaning every token used for input reduces the maximum possible output length.</li>
+<li><strong>Padding and delimiters</strong>: Structural tokens like <code>[INST]</code>, <code>[/INST]</code>, <code>&lt;|im_start|&gt;</code>, and <code>&lt;|im_end|&gt;</code> consume space.</li>
+</ol>
+<p>Consider a concrete example with GPT-4’s 8,192-token context window:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System prompt</td>
+<td>~200</td>
+</tr>
+<tr class="even">
+<td>Role definition</td>
+<td>~50</td>
+</tr>
+<tr class="odd">
+<td>Format instructions</td>
+<td>~100</td>
+</tr>
+<tr class="even">
+<td>Example (few-shot)</td>
+<td>~400</td>
+</tr>
+<tr class="odd">
+<td>Task description</td>
+<td>~150</td>
+</tr>
+<tr class="even">
+<td>Retrieved documents (3 × 800)</td>
+<td>~2,400</td>
+</tr>
+<tr class="odd">
+<td>Conversation history (5 turns)</td>
+<td>~1,500</td>
+</tr>
+<tr class="even">
+<td><strong>Total input</strong></td>
+<td><strong>~4,800</strong></td>
+</tr>
+<tr class="odd">
+<td>Remaining for output</td>
+<td>~3,392</td>
+</tr>
+</tbody>
+</table>
+<p>This leaves about 3,400 tokens for the model’s response — which may be insufficient for complex generation tasks like writing a detailed report or analyzing multiple documents. The token budget is always tighter than it first appears.</p>
+<section id="trade-off-categories" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="trade-off-categories"><span class="header-section-number">4.2.1</span> Trade-off Categories</h3>
+<p>Every token allocation decision involves trade-offs across three dimensions:</p>
+<ul>
+<li><strong>Breadth vs.&nbsp;depth</strong>: Do you include many documents at low detail, or few documents at high detail?</li>
+<li><strong>History vs.&nbsp;task</strong>: Do you preserve conversation history for continuity, or sacrifice it for task-specific context?</li>
+<li><strong>Instruction vs.&nbsp;data</strong>: Do you spend tokens on detailed instructions, or on rich input data?</li>
+</ul>
+<p>There is no universal answer. The optimal allocation depends on the task, the model, and the quality requirements. However, the trade-offs must be made <em>explicitly</em> rather than accidentally. A context architect should be able to justify every token allocation decision.</p>
+</section>
+</section>
+<section id="the-attention-mechanisms-recency-bias" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="the-attention-mechanisms-recency-bias"><span class="header-section-number">4.3</span> The Attention Mechanism’s Recency Bias</h2>
+<p>The transformer architecture introduces a structural bias that profoundly affects context utility: <strong>recency bias</strong>. Due to the causal attention mask and the nature of autoregressive generation, tokens near the end of the context window have a stronger influence on the output than tokens near the beginning.</p>
+<section id="how-recency-bias-manifests" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="how-recency-bias-manifests"><span class="header-section-number">4.3.1</span> How Recency Bias Manifests</h3>
+<p>Research on attention patterns has identified several consistent findings:</p>
+<ol type="1">
+<li><p><strong>The “lost in the middle” phenomenon</strong>: Information placed in the middle of long context windows is significantly less likely to influence model outputs than information at the beginning or end. This effect becomes more pronounced as the context window grows.</p></li>
+<li><p><strong>Primacy effects at scale</strong>: While the very beginning of the context (system prompt) sets the overall frame, its specific influence decays as the context grows longer. This is why repeating critical instructions near the end of the context is often necessary.</p></li>
+<li><p><strong>Recency dominance for factual recall</strong>: When the model needs to retrieve specific information, it is significantly more likely to successfully use information presented in the last 10-20% of the context window.</p></li>
+</ol>
+</section>
+<section id="practical-implications" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="practical-implications"><span class="header-section-number">4.3.2</span> Practical Implications</h3>
+<p>The recency bias has direct implications for context architecture:</p>
+<ul>
+<li><p><strong>Put the most critical information last.</strong> If there is one instruction the model must not miss, place it just before the generation point.</p></li>
+<li><p><strong>Repeat key information.</strong> Critical constraints and instructions should appear both in the system prompt (beginning) and in the task prompt (end). This dual placement leverages both primacy and recency.</p></li>
+<li><p><strong>Move retrieval results to the end when possible.</strong> If you are injecting retrieved documents into the context, place them near the end of the context rather than in the middle, especially if the model needs to extract specific facts from them.</p></li>
+<li><p><strong>Be aware that middle context is weak.</strong> Do not rely on information in the middle of a long context window for critical decisions. If it must be there, repeat it elsewhere or restructure to move it to an edge.</p></li>
+</ul>
+</section>
+</section>
+<section id="strategies-for-allocating-limited-context-budget" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="strategies-for-allocating-limited-context-budget"><span class="header-section-number">4.4</span> Strategies for Allocating Limited Context Budget</h2>
+<p>Given the constraints of token budgets and recency bias, effective context allocation requires deliberate strategy. Here are proven approaches:</p>
+<section id="tiered-context-allocation" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="tiered-context-allocation"><span class="header-section-number">4.4.1</span> Tiered Context Allocation</h3>
+<p>Organize context into tiers based on importance:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Position</th>
+<th>Content</th>
+<th>Budget</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tier 1: Command</strong></td>
+<td>End (first)</td>
+<td>Task instruction, critical constraints, output format</td>
+<td>10-15%</td>
+</tr>
+<tr class="even">
+<td><strong>Tier 2: Identity</strong></td>
+<td>Beginning</td>
+<td>System prompt, role definition, global rules</td>
+<td>10-15%</td>
+</tr>
+<tr class="odd">
+<td><strong>Tier 3: Reference</strong></td>
+<td>Middle (front)</td>
+<td>Most important reference material, examples</td>
+<td>30-40%</td>
+</tr>
+<tr class="even">
+<td><strong>Tier 4: Context</strong></td>
+<td>Middle (back)</td>
+<td>Supplementary context, background, history</td>
+<td>20-30%</td>
+</tr>
+<tr class="odd">
+<td><strong>Tier 5: Fallback</strong></td>
+<td>Discardable</td>
+<td>Nice-to-have information, optional context</td>
+<td>0-10%</td>
+</tr>
+</tbody>
+</table>
+<p>The key insight is that not all content is created equal, and the context window should be structured to reflect this hierarchy.</p>
+</section>
+<section id="the-progressive-disclosure-pattern" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="the-progressive-disclosure-pattern"><span class="header-section-number">4.4.2</span> The Progressive Disclosure Pattern</h3>
+<p>For complex tasks, use a progressive disclosure strategy:</p>
+<ol type="1">
+<li><strong>Start with a minimal context</strong> that contains only the essential instruction.</li>
+<li><strong>Generate an initial response</strong> or outline.</li>
+<li><strong>Evaluate the output</strong> to determine what additional context is needed.</li>
+<li><strong>Inject missing context</strong> in a follow-up turn.</li>
+<li><strong>Regenerate</strong> with the improved context.</li>
+</ol>
+<p>This approach avoids the trap of “just in case” context bloat, where you include everything up front because you might need it. Progressive disclosure keeps the context lean and targeted.</p>
+</section>
+<section id="compression-and-summarization" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="compression-and-summarization"><span class="header-section-number">4.4.3</span> Compression and Summarization</h3>
+<p>When context is insufficient for full information, use compression:</p>
+<ul>
+<li><strong>Summarize retrieved documents</strong> before injection, rather than including raw text.</li>
+<li><strong>Extract key facts</strong> as bullet points rather than including full passages.</li>
+<li><strong>Use structured formats</strong> (JSON, YAML) to convey information more densely than prose.</li>
+<li><strong>Abbreviate where possible</strong> — truncate verbose explanations, remove redundant examples.</li>
+</ul>
+<p>A well-compressed context of 2,000 tokens can often outperform a noisy, uncompressed context of 8,000 tokens, because the compressed version has higher information density and better signal-to-noise ratio.</p>
+</section>
+</section>
+<section id="signal-to-noise-ratio-in-prompts" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="signal-to-noise-ratio-in-prompts"><span class="header-section-number">4.5</span> Signal-to-Noise Ratio in Prompts</h2>
+<p>The <strong>signal-to-noise ratio (SNR)</strong> of a context window is the proportion of tokens that carry useful information for the task versus tokens that are irrelevant, redundant, or distracting.</p>
+<section id="sources-of-noise" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="sources-of-noise"><span class="header-section-number">4.5.1</span> Sources of Noise</h3>
+<p>Common sources of contextual noise include:</p>
+<ul>
+<li><strong>Over-long system prompts</strong> that contain irrelevant rules and constraints.</li>
+<li><strong>Conversation history bloat</strong> from turns that are no longer relevant.</li>
+<li><strong>Retrieval overflow</strong> from including documents that are only tangentially related.</li>
+<li><strong>Formatting overhead</strong> from excessive structural elements (dividers, markers, spacing).</li>
+<li><strong>Repetitive examples</strong> from few-shot prompts that over-sample similar patterns.</li>
+<li><strong>Meta-commentary</strong> from instructions about instructions (e.g., “Remember to follow these instructions carefully”).</li>
+</ul>
+</section>
+<section id="measuring-and-improving-snr" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="measuring-and-improving-snr"><span class="header-section-number">4.5.2</span> Measuring and Improving SNR</h3>
+<p>While you cannot compute a precise SNR, you can apply a practical heuristic: for every token in the context, ask “would the model’s output suffer measurably if this token were removed?” If the answer is no, the token is noise.</p>
+<p>Applying this heuristic systematically leads to:</p>
+<ul>
+<li><strong>Aggressive pruning</strong> of system prompts to only essential constraints.</li>
+<li><strong>Short conversation histories</strong> that include only the immediately relevant previous turn.</li>
+<li><strong>Curated retrieval</strong> that includes only the top 1-2 most relevant documents rather than the top 5.</li>
+<li><strong>Minimal formatting</strong> that uses structure for clarity, not decoration.</li>
+</ul>
+<p>A concrete example: reducing a 500-token system prompt to 150 tokens focused on the single most important constraint can dramatically improve output quality, because the 350 removed tokens were diluting the signal.</p>
+</section>
+</section>
+<section id="ordering-effects-structure-as-signal" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="ordering-effects-structure-as-signal"><span class="header-section-number">4.6</span> Ordering Effects: Structure as Signal</h2>
+<p>The order of information in the context window is not neutral. Different orderings produce systematically different outputs, even when the same information is present.</p>
+<section id="the-primacy-recency-spectrum" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="the-primacy-recency-spectrum"><span class="header-section-number">4.6.1</span> The Primacy-Recency Spectrum</h3>
+<p>As discussed in Section 3.3, the edges of the context window are privileged. This suggests a strategic ordering:</p>
+<pre class="text"><code>[PRIMACY ZONE]
+  System prompt / Role definition
+  Task overview
+  Critical constraints
+[RETENTION ZONE]
+  Background information
+  Examples (few-shot)
+  Reference material
+  Retrieved documents
+[RECENCY ZONE]
+  Specific instruction for this turn
+  Input data
+  Output format specification
+  --- Model generates here ---</code></pre>
+<p>Information in the primacy zone sets the frame. Information in the recency zone drives the immediate output. Information in the retention zone must compete for attention and is most susceptible to being lost.</p>
+</section>
+<section id="ordering-principles" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="ordering-principles"><span class="header-section-number">4.6.2</span> Ordering Principles</h3>
+<p>Beyond the broad primacy-recency structure, several finer-grained ordering effects matter:</p>
+<ul>
+<li><strong>Specific before general</strong>: A specific instruction followed by a general one can narrow the interpretation. A general instruction followed by a specific one can broaden it.</li>
+<li><strong>Examples before instruction</strong>: When using few-shot examples, placing examples before the instruction leverages pattern completion, while placing instruction before examples leverages rule-following behavior.</li>
+<li><strong>Positive before negative</strong>: Stating what to do before what not to do is generally more effective, as the positive instruction sets the target behavior and the negative instruction acts as a constraint.</li>
+</ul>
+</section>
+</section>
+<section id="context-dilution-and-quality-degradation" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="context-dilution-and-quality-degradation"><span class="header-section-number">4.7</span> Context Dilution and Quality Degradation</h2>
+<p>As context grows beyond the optimal size for a given task, output quality degrades in predictable ways. This phenomenon is known as <strong>context dilution</strong>.</p>
+<section id="signs-of-context-dilution" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="signs-of-context-dilution"><span class="header-section-number">4.7.1</span> Signs of Context Dilution</h3>
+<p>Watch for these symptoms:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Task drift</strong></td>
+<td>The model gradually shifts focus from the primary task to secondary elements.</td>
+</tr>
+<tr class="even">
+<td><strong>Inconsistency</strong></td>
+<td>The model attends to different parts of the context across different outputs, producing inconsistent behavior.</td>
+</tr>
+<tr class="odd">
+<td><strong>Shallow processing</strong></td>
+<td>The model appears to “skim” rather than “read,” producing responses that reflect general patterns rather than specific details.</td>
+</tr>
+<tr class="even">
+<td><strong>Default behavior</strong></td>
+<td>As context becomes too large to process effectively, the model falls back to training distribution defaults.</td>
+</tr>
+<tr class="odd">
+<td><strong>Repetition</strong></td>
+<td>The model begins repeating information from the context, indicating confusion about what to generate.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-optimal-context-size" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="the-optimal-context-size"><span class="header-section-number">4.7.2</span> The Optimal Context Size</h3>
+<p>Research suggests that for most tasks, there is a “sweet spot” of context size — large enough to include all relevant information, but small enough that the model can effectively integrate everything. This sweet spot varies by:</p>
+<ul>
+<li><strong>Task complexity</strong>: Simpler tasks benefit from tighter context.</li>
+<li><strong>Information density</strong>: Higher-density context can be smaller while conveying the same information.</li>
+<li><strong>Model capability</strong>: More capable models handle larger context more effectively.</li>
+<li><strong>Output requirements</strong>: Tasks requiring detailed, nuanced output need more context.</li>
+</ul>
+<p>A practical guideline: for most tasks, aim for a context that is 20-40% smaller than the model’s maximum window, using the freed space for higher-quality, more carefully selected content. This often produces better results than using the full window.</p>
+</section>
+</section>
+<section id="practical-techniques-for-context-budget-management" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="practical-techniques-for-context-budget-management"><span class="header-section-number">4.8</span> Practical Techniques for Context Budget Management</h2>
+<section id="technique-1-the-context-budget-worksheet" class="level3" data-number="4.8.1">
+<h3 data-number="4.8.1" class="anchored" data-anchor-id="technique-1-the-context-budget-worksheet"><span class="header-section-number">4.8.1</span> Technique 1: The Context Budget Worksheet</h3>
+<p>Before constructing a prompt, create a budget:</p>
+<pre><code>Total context window: 8,192 tokens
+Reserved for output: 2,000 tokens
+Available for input: 6,192 tokens
+
+Allocation:
+  System prompt:   500 tokens  (8%)
+  Task instruction: 300 tokens  (5%)
+  Examples:        800 tokens  (13%)
+  Retrieved docs:  2,000 tokens (32%)
+  Conversation:    1,592 tokens (26%)
+  Formatting:      500 tokens  (8%)
+  Buffer:          500 tokens  (8%)
+  --------------------------------
+  Total:           6,192 tokens (100%)</code></pre>
+<p>This worksheet makes trade-offs visible and forces deliberate allocation decisions.</p>
+</section>
+<section id="technique-2-the-token-audit" class="level3" data-number="4.8.2">
+<h3 data-number="4.8.2" class="anchored" data-anchor-id="technique-2-the-token-audit"><span class="header-section-number">4.8.2</span> Technique 2: The Token Audit</h3>
+<p>Periodically run a token audit on your prompts:</p>
+<ol type="1">
+<li>Count the tokens in each section of your context.</li>
+<li>Identify the largest sections and ask: can this be compressed or removed?</li>
+<li>Remove any section that is not essential to task completion.</li>
+<li>Restructure to move the most critical information to the recency zone.</li>
+</ol>
+</section>
+<section id="technique-3-dynamic-context-management" class="level3" data-number="4.8.3">
+<h3 data-number="4.8.3" class="anchored" data-anchor-id="technique-3-dynamic-context-management"><span class="header-section-number">4.8.3</span> Technique 3: Dynamic Context Management</h3>
+<p>For multi-turn interactions, implement dynamic context management:</p>
+<ul>
+<li><strong>Slide the window</strong>: Remove the oldest conversation turns as new ones are added.</li>
+<li><strong>Summarize history</strong>: Replace several turns of conversation with a single summary turn.</li>
+<li><strong>Retain only critical context</strong>: Preserve only the information that is still relevant to the current task.</li>
+<li><strong>Reset when appropriate</strong>: For independent tasks, start with a fresh context rather than accumulating history.</li>
+</ul>
+</section>
+<section id="technique-4-the-one-paragraph-rule" class="level3" data-number="4.8.4">
+<h3 data-number="4.8.4" class="anchored" data-anchor-id="technique-4-the-one-paragraph-rule"><span class="header-section-number">4.8.4</span> Technique 4: The “One Paragraph” Rule</h3>
+<p>For tasks that do not require extensive context, limit yourself to one paragraph of instruction and one paragraph of context. This forces maximum information density and eliminates the temptation to add “just in case” context that dilutes signal.</p>
+</section>
+</section>
+<section id="key-takeaways" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">4.9</span> Key Takeaways</h2>
+<ol type="1">
+<li><p>The context window is a constrained resource. Token budget must be allocated deliberately, not accumulated accidentally.</p></li>
+<li><p>The transformer’s recency bias means that information near the end of the context window has disproportionate influence. Critical instructions should be placed in the recency zone.</p></li>
+<li><p>Effective context allocation uses a tiered structure with clear prioritization. Not all content belongs in the context window — and most content can be compressed.</p></li>
+<li><p>Signal-to-noise ratio is a useful heuristic: every token should earn its place. Remove tokens that do not measurably contribute to output quality.</p></li>
+<li><p>Ordering effects are real and systematic. Information in the middle of long contexts (“lost in the middle”) is significantly less influential.</p></li>
+<li><p>Context dilution degrades output quality predictably. Optimal context is often 20-40% smaller than the maximum available window.</p></li>
+<li><p>Practical techniques like budget worksheets, token audits, and dynamic management help enforce disciplined context allocation.</p></li>
+</ol>
+<p>In the next chapter, we shift from the constraints and mechanics of context to a constructive framework: the Context Contract. This framework provides a systematic way to define what goes into a context window and what guarantees the model must fulfill.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch02-model-sees-only-context.html" class="pagination-link" aria-label="The Model Sees Only Context">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch04-context-contract.html" class="pagination-link" aria-label="The Context Contract">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

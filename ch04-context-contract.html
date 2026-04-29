@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; The Context Contract – Volume-II-Context-and-Prompt-Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch05-intention-to-task.html" rel="next">
+<link href="./ch03-context-boundaries.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01-context-before-prompt.html">Part I — Context as Working World</a></li><li class="breadcrumb-item"><a href="./ch04-context-contract.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume-II-Context-and-Prompt-Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Context as Working World</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-context-before-prompt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Context Before Prompt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-model-sees-only-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-context-boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-context-contract.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Task Framing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-intention-to-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-task-types-and-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Task Types and Task Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-goal-input-constraint-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Goal, Input, Constraint, and Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-ambiguity-underspecification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Instruction Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-instructions-behavioral-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-roles-perspectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-constraints-guardrails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-instruction-failure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Context Assembly and Output Contracts</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-relevant-background.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-examples-demonstrations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-context-ordering-salience.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-output-contracts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Multi-Turn Interaction and Failure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-multi-turn-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-prompt-failure-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#beyond-the-prompt" id="toc-beyond-the-prompt" class="nav-link active" data-scroll-target="#beyond-the-prompt"><span class="header-section-number">5.1</span> Beyond the Prompt</a></li>
+  <li><a href="#what-is-a-context-contract" id="toc-what-is-a-context-contract" class="nav-link" data-scroll-target="#what-is-a-context-contract"><span class="header-section-number">5.2</span> What Is a Context Contract?</a>
+  <ul class="collapse">
+  <li><a href="#the-five-elements-of-a-context-contract" id="toc-the-five-elements-of-a-context-contract" class="nav-link" data-scroll-target="#the-five-elements-of-a-context-contract"><span class="header-section-number">5.2.1</span> The Five Elements of a Context Contract</a></li>
+  </ul></li>
+  <li><a href="#element-1-task-definition" id="toc-element-1-task-definition" class="nav-link" data-scroll-target="#element-1-task-definition"><span class="header-section-number">5.3</span> Element 1: Task Definition</a>
+  <ul class="collapse">
+  <li><a href="#components-of-a-good-task-definition" id="toc-components-of-a-good-task-definition" class="nav-link" data-scroll-target="#components-of-a-good-task-definition"><span class="header-section-number">5.3.1</span> Components of a Good Task Definition</a></li>
+  <li><a href="#common-task-definition-failures" id="toc-common-task-definition-failures" class="nav-link" data-scroll-target="#common-task-definition-failures"><span class="header-section-number">5.3.2</span> Common Task Definition Failures</a></li>
+  <li><a href="#formulating-a-strong-task-definition" id="toc-formulating-a-strong-task-definition" class="nav-link" data-scroll-target="#formulating-a-strong-task-definition"><span class="header-section-number">5.3.3</span> Formulating a Strong Task Definition</a></li>
+  </ul></li>
+  <li><a href="#element-2-user-role" id="toc-element-2-user-role" class="nav-link" data-scroll-target="#element-2-user-role"><span class="header-section-number">5.4</span> Element 2: User Role</a>
+  <ul class="collapse">
+  <li><a href="#why-user-role-matters" id="toc-why-user-role-matters" class="nav-link" data-scroll-target="#why-user-role-matters"><span class="header-section-number">5.4.1</span> Why User Role Matters</a></li>
+  <li><a href="#specifying-user-role-in-context" id="toc-specifying-user-role-in-context" class="nav-link" data-scroll-target="#specifying-user-role-in-context"><span class="header-section-number">5.4.2</span> Specifying User Role in Context</a></li>
+  <li><a href="#user-role-and-task-framing" id="toc-user-role-and-task-framing" class="nav-link" data-scroll-target="#user-role-and-task-framing"><span class="header-section-number">5.4.3</span> User Role and Task Framing</a></li>
+  </ul></li>
+  <li><a href="#element-3-model-role" id="toc-element-3-model-role" class="nav-link" data-scroll-target="#element-3-model-role"><span class="header-section-number">5.5</span> Element 3: Model Role</a>
+  <ul class="collapse">
+  <li><a href="#beyond-you-are-an-expert" id="toc-beyond-you-are-an-expert" class="nav-link" data-scroll-target="#beyond-you-are-an-expert"><span class="header-section-number">5.5.1</span> Beyond “You Are an Expert”</a></li>
+  <li><a href="#example-weak-vs.-strong-role-definition" id="toc-example-weak-vs.-strong-role-definition" class="nav-link" data-scroll-target="#example-weak-vs.-strong-role-definition"><span class="header-section-number">5.5.2</span> Example: Weak vs.&nbsp;Strong Role Definition</a></li>
+  <li><a href="#model-role-conflicts" id="toc-model-role-conflicts" class="nav-link" data-scroll-target="#model-role-conflicts"><span class="header-section-number">5.5.3</span> Model Role Conflicts</a></li>
+  </ul></li>
+  <li><a href="#element-4-output-expectations" id="toc-element-4-output-expectations" class="nav-link" data-scroll-target="#element-4-output-expectations"><span class="header-section-number">5.6</span> Element 4: Output Expectations</a>
+  <ul class="collapse">
+  <li><a href="#specifying-output-format" id="toc-specifying-output-format" class="nav-link" data-scroll-target="#specifying-output-format"><span class="header-section-number">5.6.1</span> Specifying Output Format</a></li>
+  <li><a href="#quality-attributes" id="toc-quality-attributes" class="nav-link" data-scroll-target="#quality-attributes"><span class="header-section-number">5.6.2</span> Quality Attributes</a></li>
+  <li><a href="#the-self-evaluation-pattern" id="toc-the-self-evaluation-pattern" class="nav-link" data-scroll-target="#the-self-evaluation-pattern"><span class="header-section-number">5.6.3</span> The Self-Evaluation Pattern</a></li>
+  </ul></li>
+  <li><a href="#element-5-assumptions-and-grounding" id="toc-element-5-assumptions-and-grounding" class="nav-link" data-scroll-target="#element-5-assumptions-and-grounding"><span class="header-section-number">5.7</span> Element 5: Assumptions and Grounding</a>
+  <ul class="collapse">
+  <li><a href="#types-of-assumptions" id="toc-types-of-assumptions" class="nav-link" data-scroll-target="#types-of-assumptions"><span class="header-section-number">5.7.1</span> Types of Assumptions</a></li>
+  <li><a href="#grounding-in-reality" id="toc-grounding-in-reality" class="nav-link" data-scroll-target="#grounding-in-reality"><span class="header-section-number">5.7.2</span> Grounding in Reality</a></li>
+  <li><a href="#the-grounding-checklist" id="toc-the-grounding-checklist" class="nav-link" data-scroll-target="#the-grounding-checklist"><span class="header-section-number">5.7.3</span> The Grounding Checklist</a></li>
+  </ul></li>
+  <li><a href="#diagnosing-contract-violations" id="toc-diagnosing-contract-violations" class="nav-link" data-scroll-target="#diagnosing-contract-violations"><span class="header-section-number">5.8</span> Diagnosing Contract Violations</a>
+  <ul class="collapse">
+  <li><a href="#common-contract-violations" id="toc-common-contract-violations" class="nav-link" data-scroll-target="#common-contract-violations"><span class="header-section-number">5.8.1</span> Common Contract Violations</a></li>
+  <li><a href="#the-contract-audit-process" id="toc-the-contract-audit-process" class="nav-link" data-scroll-target="#the-contract-audit-process"><span class="header-section-number">5.8.2</span> The Contract Audit Process</a></li>
+  </ul></li>
+  <li><a href="#advanced-multi-turn-contract-management" id="toc-advanced-multi-turn-contract-management" class="nav-link" data-scroll-target="#advanced-multi-turn-contract-management"><span class="header-section-number">5.9</span> Advanced: Multi-Turn Contract Management</a>
+  <ul class="collapse">
+  <li><a href="#contract-progression" id="toc-contract-progression" class="nav-link" data-scroll-target="#contract-progression"><span class="header-section-number">5.9.1</span> Contract Progression</a></li>
+  <li><a href="#the-termination-condition" id="toc-the-termination-condition" class="nav-link" data-scroll-target="#the-termination-condition"><span class="header-section-number">5.9.2</span> The Termination Condition</a></li>
+  </ul></li>
+  <li><a href="#the-context-contract-template" id="toc-the-context-contract-template" class="nav-link" data-scroll-target="#the-context-contract-template"><span class="header-section-number">5.10</span> The Context Contract Template</a></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">5.11</span> Key Takeaways</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01-context-before-prompt.html">Part I — Context as Working World</a></li><li class="breadcrumb-item"><a href="./ch04-context-contract.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ch04" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="beyond-the-prompt" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="beyond-the-prompt"><span class="header-section-number">5.1</span> Beyond the Prompt</h2>
+<p>We have established that prompting is context construction, that the model responds only to what is in its context window, and that the context window is a constrained resource that must be allocated deliberately. The question that remains is: how do we <em>systematically</em> decide what goes into a context window?</p>
+<p>This chapter introduces the <strong>Context Contract</strong> — a structured framework for defining the implicit agreement between the user and the model, encoded entirely through context. A well-formed Context Contract reduces ambiguity, aligns model behavior with user intent, and provides a diagnostic framework for failed interactions. A poorly formed or absent Context Contract is the root cause of most unreliable prompt behavior.</p>
+</section>
+<section id="what-is-a-context-contract" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="what-is-a-context-contract"><span class="header-section-number">5.2</span> What Is a Context Contract?</h2>
+<p>A Context Contract is the complete set of expectations, constraints, and specifications that define a prompt interaction. It is called a “contract” because, like a legal contract, it defines:</p>
+<ul>
+<li><strong>The parties</strong>: Who is involved and what roles they play.</li>
+<li><strong>The scope</strong>: What is being asked and under what conditions.</li>
+<li><strong>The deliverables</strong>: What constitutes a successful output.</li>
+<li><strong>The assumptions</strong>: What both parties can rely on.</li>
+<li><strong>The boundaries</strong>: What is excluded or off-limits.</li>
+</ul>
+<p>Unlike a legal contract, the Context Contract is not a separate document — it is <em>implicitly</em> defined by the entire content of the context window. Every token in the context contributes to or detracts from the Contract’s coherence.</p>
+<section id="the-five-elements-of-a-context-contract" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="the-five-elements-of-a-context-contract"><span class="header-section-number">5.2.1</span> The Five Elements of a Context Contract</h3>
+<p>A complete Context Contract addresses five essential elements:</p>
+<ol type="1">
+<li><strong>Task Definition</strong>: What precisely must be done?</li>
+<li><strong>User Role</strong>: Who is requesting the task?</li>
+<li><strong>Model Role</strong>: Who is the model expected to be?</li>
+<li><strong>Output Expectations</strong>: What form should the response take?</li>
+<li><strong>Assumptions and Grounding</strong>: What shared knowledge and constraints apply?</li>
+</ol>
+<p>Let us examine each element in detail.</p>
+</section>
+</section>
+<section id="element-1-task-definition" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="element-1-task-definition"><span class="header-section-number">5.3</span> Element 1: Task Definition</h2>
+<p>The task definition is the core of the Contract. It answers the question: <em>what are you asking the model to do?</em></p>
+<section id="components-of-a-good-task-definition" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="components-of-a-good-task-definition"><span class="header-section-number">5.3.1</span> Components of a Good Task Definition</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Action verb</strong></td>
+<td>Specifies the primary operation</td>
+<td>“Summarize,” “Analyze,” “Compare,” “Generate”</td>
+</tr>
+<tr class="even">
+<td><strong>Object</strong></td>
+<td>Specifies what the action applies to</td>
+<td>“the following article,” “the attached data,” “this code”</td>
+</tr>
+<tr class="odd">
+<td><strong>Scope</strong></td>
+<td>Specifies the breadth of the task</td>
+<td>“the key findings only,” “all arguments presented”</td>
+</tr>
+<tr class="even">
+<td><strong>Criteria</strong></td>
+<td>Specifies quality standards</td>
+<td>“in 3-5 bullet points,” “with citations,” “at a 5th-grade reading level”</td>
+</tr>
+<tr class="odd">
+<td><strong>Constraints</strong></td>
+<td>Specifies boundaries</td>
+<td>“do not include opinions,” “limit to 200 words”</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="common-task-definition-failures" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="common-task-definition-failures"><span class="header-section-number">5.3.2</span> Common Task Definition Failures</h3>
+<p><strong>Vague action verbs</strong>: “Help me with this code” is not a task definition. It leaves the model guessing: should it review, debug, optimize, explain, or document the code? Replace vague verbs with specific ones.</p>
+<p><strong>Missing scope</strong>: “Summarize this meeting transcript” without specifying scope leads to inconsistent summaries. Should the summary cover all topics or only action items? Should it include who said what or only what was decided?</p>
+<p><strong>Absent criteria</strong>: “Write a marketing email” without criteria leads to generic, often unusable output. Criteria like “target audience: CTOs at mid-size SaaS companies, tone: authoritative but approachable, length: 3-4 paragraphs, call-to-action: schedule a demo” transform the task from guesswork to specification.</p>
+</section>
+<section id="formulating-a-strong-task-definition" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="formulating-a-strong-task-definition"><span class="header-section-number">5.3.3</span> Formulating a Strong Task Definition</h3>
+<p>A strong task definition is:</p>
+<ul>
+<li><strong>Unambiguous</strong>: A second person reading it would interpret the same task.</li>
+<li><strong>Testable</strong>: You can objectively determine whether the output satisfies the definition.</li>
+<li><strong>Proportional</strong>: The definition’s precision matches the task’s complexity. Simple tasks need concise definitions; complex tasks need detailed ones.</li>
+</ul>
+</section>
+</section>
+<section id="element-2-user-role" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="element-2-user-role"><span class="header-section-number">5.4</span> Element 2: User Role</h2>
+<p>The second element defines who is making the request. This might seem unnecessary — the model can see that you are the one writing the prompt. But specifying the user’s role provides crucial context for the model to calibrate its response appropriately.</p>
+<section id="why-user-role-matters" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="why-user-role-matters"><span class="header-section-number">5.4.1</span> Why User Role Matters</h3>
+<p>Consider how your response would differ if the request came from:</p>
+<ul>
+<li>A CEO asking for a technical explanation.</li>
+<li>A junior engineer asking for code review.</li>
+<li>A customer asking for product support.</li>
+<li>A student asking for homework help.</li>
+</ul>
+<p>The same question, asked by different people, warrants different responses. The model needs to know the user’s role to calibrate appropriately.</p>
+</section>
+<section id="specifying-user-role-in-context" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="specifying-user-role-in-context"><span class="header-section-number">5.4.2</span> Specifying User Role in Context</h3>
+<p>User role can be specified explicitly or implicitly:</p>
+<p><strong>Explicit:</strong></p>
+<pre><code>You are explaining this concept to a non-technical manager who needs
+to understand the business implications.</code></pre>
+<p><strong>Implicit:</strong></p>
+<pre><code>You are explaining this concept to someone who has asked you to
+"dumb it down" — they are clearly not a domain expert.</code></pre>
+<p>Explicit specification is generally more reliable. However, implicit specification through conversation history (e.g., previous turns establishing the user’s expertise level) can be effective if managed carefully.</p>
+</section>
+<section id="user-role-and-task-framing" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="user-role-and-task-framing"><span class="header-section-number">5.4.3</span> User Role and Task Framing</h3>
+<p>The user role interacts with the task definition to shape the output. Consider:</p>
+<p><strong>Role mismatch:</strong></p>
+<pre><code>Task: Explain how gradient descent works.
+User role: (not specified, model defaults to general audience)</code></pre>
+<p>Result: The model produces a generic explanation, which may be too basic for an expert or too technical for a beginner.</p>
+<p><strong>Role alignment:</strong></p>
+<pre><code>Task: Explain how gradient descent works.
+User role: You are a data science student who has completed calculus
+but is new to machine learning.</code></pre>
+<p>Result: The model can calibrate the explanation to assume calculus knowledge but explain machine learning concepts.</p>
+</section>
+</section>
+<section id="element-3-model-role" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="element-3-model-role"><span class="header-section-number">5.5</span> Element 3: Model Role</h2>
+<p>The third element defines who the model is expected to be. This is the most commonly used element of context design — “You are an expert X” is practically a cliché of prompt engineering. But effective model role definition goes deeper than simple role assignment.</p>
+<section id="beyond-you-are-an-expert" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="beyond-you-are-an-expert"><span class="header-section-number">5.5.1</span> Beyond “You Are an Expert”</h3>
+<p>The model’s role definition should specify:</p>
+<ul>
+<li><strong>Domain</strong>: What field or specialty the model represents.</li>
+<li><strong>Expertise level</strong>: General practitioner vs.&nbsp;specialist vs.&nbsp;world-leading expert.</li>
+<li><strong>Communication style</strong>: Formal or casual, concise or verbose, directive or Socratic.</li>
+<li><strong>Decision-making authority</strong>: Is the model advising or deciding? Is it making final recommendations or offering analysis?</li>
+<li><strong>Relationship to the user</strong>: Collaborator, teacher, assistant, critic, or neutral analyst?</li>
+</ul>
+</section>
+<section id="example-weak-vs.-strong-role-definition" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="example-weak-vs.-strong-role-definition"><span class="header-section-number">5.5.2</span> Example: Weak vs.&nbsp;Strong Role Definition</h3>
+<p><strong>Weak:</strong></p>
+<pre><code>You are a legal expert. Review this contract.</code></pre>
+<p><strong>Strong:</strong></p>
+<pre><code>You are a contract attorney specializing in SaaS agreements with
+15 years of experience. Your role is to identify potential risks
+and liabilities from the perspective of the software vendor (not
+the customer). Present your analysis in a memo format suitable
+for discussion with the company's general counsel. Assume the
+general counsel has deep legal knowledge but needs specific
+clause references for further action.
+
+Your review should prioritize:
+1. Liability caps and indemnification clauses
+2. Data protection and GDPR compliance
+3. Termination for convenience provisions
+4. Audit rights and access clauses
+
+Do not comment on boilerplate provisions that are industry standard.</code></pre>
+<p>The strong definition does not just assign a role — it specifies the role’s perspective, audience, priorities, and boundaries. This dramatically narrows the space of acceptable outputs.</p>
+</section>
+<section id="model-role-conflicts" class="level3" data-number="5.5.3">
+<h3 data-number="5.5.3" class="anchored" data-anchor-id="model-role-conflicts"><span class="header-section-number">5.5.3</span> Model Role Conflicts</h3>
+<p>A dangerous but common failure mode is <strong>role conflict</strong> — when the model’s defined role contradicts other elements of the context. For example:</p>
+<pre><code>You are an impartial data analyst.
+
+You are the head of marketing and you believe the campaign was
+successful. Analyze the following data.</code></pre>
+<p>Here, the mandated role of impartial analyst conflicts with the context’s suggestion of a desired conclusion. The model may resolve this conflict inconsistently — sometimes producing impartial analysis, sometimes skewing toward the marketing perspective.</p>
+<p>Avoid role conflicts by ensuring the model role is consistent with all other contextual signals.</p>
+</section>
+</section>
+<section id="element-4-output-expectations" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="element-4-output-expectations"><span class="header-section-number">5.6</span> Element 4: Output Expectations</h2>
+<p>The fourth element specifies what the model should produce. This goes beyond format to include quality attributes, structure, and evaluation criteria.</p>
+<section id="specifying-output-format" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="specifying-output-format"><span class="header-section-number">5.6.1</span> Specifying Output Format</h3>
+<p>Format specification should be as precise as necessary:</p>
+<pre><code>Output Format:
+- Start with a one-sentence executive summary.
+- Follow with 3-5 bullet points, each with a bold header.
+- End with a recommendation section.
+- Use markdown formatting.
+- Maximum length: 300 words.</code></pre>
+</section>
+<section id="quality-attributes" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="quality-attributes"><span class="header-section-number">5.6.2</span> Quality Attributes</h3>
+<p>Beyond format, specify quality expectations:</p>
+<ul>
+<li><strong>Accuracy requirements</strong>: “All claims must be supported by the provided documents. Do not include external knowledge.”</li>
+<li><strong>Completeness criteria</strong>: “Cover all points raised in the input. If any point is unclear, note it rather than ignoring it.”</li>
+<li><strong>Style guidelines</strong>: “Use active voice. Avoid jargon. Write at a professional but accessible level.”</li>
+<li><strong>Evaluation criteria</strong>: “A good response will identify the root cause, not just the symptoms.”</li>
+</ul>
+</section>
+<section id="the-self-evaluation-pattern" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3" class="anchored" data-anchor-id="the-self-evaluation-pattern"><span class="header-section-number">5.6.3</span> The Self-Evaluation Pattern</h3>
+<p>A powerful technique is to include a self-evaluation requirement in the output specification:</p>
+<pre><code>After completing your analysis, add a section titled "Limitations"
+that identifies:
+1. Any information gaps in the provided context.
+2. Any assumptions you had to make.
+3. The confidence level of your conclusions (high/medium/low).</code></pre>
+<p>This forces the model to contextualize its own output and makes the limits of its knowledge visible to you.</p>
+</section>
+</section>
+<section id="element-5-assumptions-and-grounding" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="element-5-assumptions-and-grounding"><span class="header-section-number">5.7</span> Element 5: Assumptions and Grounding</h2>
+<p>The fifth element establishes the shared foundation for the interaction. What does the model know? What can it assume? What should it not assume?</p>
+<section id="types-of-assumptions" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="types-of-assumptions"><span class="header-section-number">5.7.1</span> Types of Assumptions</h3>
+<ul>
+<li><strong>Domain assumptions</strong>: “You can assume standard software engineering practices.” vs.&nbsp;“Assume this is a safety-critical system where correctness is paramount.”</li>
+<li><strong>Knowledge assumptions</strong>: “You have access to the company’s style guide (provided below).” vs.&nbsp;“You should not assume knowledge of internal company standards.”</li>
+<li><strong>Contextual assumptions</strong>: “Assume this analysis is for a quarterly review presentation.” vs.&nbsp;“Assume this is a quick, informal check.”</li>
+<li><strong>Constraint assumptions</strong>: “Assume no budget constraints.” vs.&nbsp;“Assume a limited engineering team.”</li>
+</ul>
+</section>
+<section id="grounding-in-reality" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="grounding-in-reality"><span class="header-section-number">5.7.2</span> Grounding in Reality</h3>
+<p>Assumptions should be grounded in the actual context provided. Avoid:</p>
+<ul>
+<li><strong>Untethered assumptions</strong>: Telling the model to assume something that contradicts the context.</li>
+<li><strong>Implicit assumptions</strong>: Expecting the model to infer assumptions that are not stated.</li>
+<li><strong>Contradictory assumptions</strong>: Providing assumptions that conflict with each other or with task instructions.</li>
+</ul>
+</section>
+<section id="the-grounding-checklist" class="level3" data-number="5.7.3">
+<h3 data-number="5.7.3" class="anchored" data-anchor-id="the-grounding-checklist"><span class="header-section-number">5.7.3</span> The Grounding Checklist</h3>
+<p>Before finalizing a context, verify:</p>
+<ol type="1">
+<li>Are all necessary background facts present in the context?</li>
+<li>Are the model’s knowledge boundaries clear? (What it should know vs.&nbsp;what it should not assume.)</li>
+<li>Are the constraints realistic and consistent?</li>
+<li>Is there any implicit assumption that should be made explicit?</li>
+</ol>
+</section>
+</section>
+<section id="diagnosing-contract-violations" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="diagnosing-contract-violations"><span class="header-section-number">5.8</span> Diagnosing Contract Violations</h2>
+<p>When an interaction fails — produces incorrect, irrelevant, or inconsistent output — the root cause can often be traced to a violation of the Context Contract.</p>
+<section id="common-contract-violations" class="level3" data-number="5.8.1">
+<h3 data-number="5.8.1" class="anchored" data-anchor-id="common-contract-violations"><span class="header-section-number">5.8.1</span> Common Contract Violations</h3>
+<p><strong>Missing task definition</strong>: The model produced something generic because it didn’t know exactly what was wanted.</p>
+<p><em>Diagnosis</em>: Output is technically correct but not what you needed.</p>
+<p><em>Fix</em>: Add a precise task definition with action verb, object, scope, criteria, and constraints.</p>
+<hr>
+<p><strong>Unspecified user role</strong>: The model assumed an expert audience when the output was for beginners.</p>
+<p><em>Diagnosis</em>: Output is too technical or too basic for the actual audience.</p>
+<p><em>Fix</em>: Specify the user’s role and expertise level.</p>
+<hr>
+<p><strong>Weak model role</strong>: The model gave generic advice because the role definition was too vague.</p>
+<p><em>Diagnosis</em>: Output lacks the specialized perspective you expected.</p>
+<p><em>Fix</em>: Strengthen the model role definition with domain, expertise level, perspective, and priorities.</p>
+<hr>
+<p><strong>Missing output expectations</strong>: The model chose the wrong format or level of detail.</p>
+<p><em>Diagnosis</em>: The output structure doesn’t match what you needed (e.g., bullet points instead of prose, too long or too short).</p>
+<p><em>Fix</em>: Specify output format, length, and quality attributes explicitly.</p>
+<hr>
+<p><strong>Contradictory assumptions</strong>: The model resolved conflicting assumptions inconsistently.</p>
+<p><em>Diagnosis</em>: Output contradicts itself or includes unwarranted conclusions.</p>
+<p><em>Fix</em>: Audit assumptions for consistency and remove contradictions.</p>
+</section>
+<section id="the-contract-audit-process" class="level3" data-number="5.8.2">
+<h3 data-number="5.8.2" class="anchored" data-anchor-id="the-contract-audit-process"><span class="header-section-number">5.8.2</span> The Contract Audit Process</h3>
+<p>When an interaction fails, perform a structured audit:</p>
+<ol type="1">
+<li><strong>Identify the failure mode</strong>: What exactly is wrong with the output?</li>
+<li><strong>Map to a Contract element</strong>: Which element of the Contract is missing or inadequate?</li>
+<li><strong>Hypothesize the fix</strong>: What specific change would address the gap?</li>
+<li><strong>Test the fix</strong>: Modify the context and regenerate.</li>
+<li><strong>Verify</strong>: Does the new output resolve the failure without introducing new issues?</li>
+</ol>
+<p>This audit process transforms debugging from guesswork (trying different phrasings) to systematic diagnosis (identifying contract gaps).</p>
+</section>
+</section>
+<section id="advanced-multi-turn-contract-management" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="advanced-multi-turn-contract-management"><span class="header-section-number">5.9</span> Advanced: Multi-Turn Contract Management</h2>
+<p>In multi-turn interactions, the Context Contract evolves across turns. Each turn may add, modify, or resolve elements of the Contract.</p>
+<section id="contract-progression" class="level3" data-number="5.9.1">
+<h3 data-number="5.9.1" class="anchored" data-anchor-id="contract-progression"><span class="header-section-number">5.9.1</span> Contract Progression</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Turn</th>
+<th>Contract State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Turn 1: Initial request</td>
+<td>Contract defined: task, roles, output expectations, assumptions established.</td>
+</tr>
+<tr class="even">
+<td>Turn 2: Clarification</td>
+<td>Contract amended: ambiguity in task definition resolved, assumptions refined.</td>
+</tr>
+<tr class="odd">
+<td>Turn 3: Follow-up</td>
+<td>Contract extended: new sub-task defined within existing role structure.</td>
+</tr>
+<tr class="even">
+<td>Turn 4: Revision</td>
+<td>Contract modified: output expectations changed, new constraints added.</td>
+</tr>
+</tbody>
+</table>
+<p>Managing contract progression requires:</p>
+<ol type="1">
+<li><strong>Explicit amendment</strong>: When changing the contract, acknowledge the change explicitly rather than relying on the model to infer it from a new instruction.</li>
+<li><strong>Contract preservation</strong>: Ensure that previously established elements that remain relevant are carried forward.</li>
+<li><strong>Contract reset</strong>: When switching to a completely new task, reset the contract rather than allowing accumulated context to contaminate the new interaction.</li>
+</ol>
+</section>
+<section id="the-termination-condition" class="level3" data-number="5.9.2">
+<h3 data-number="5.9.2" class="anchored" data-anchor-id="the-termination-condition"><span class="header-section-number">5.9.2</span> The Termination Condition</h3>
+<p>Every Context Contract should have an implicit termination condition — the point at which the contract is fulfilled. This helps the model know when to stop and prevents unnecessary continuation.</p>
+<pre><code>When you have completed all five sections of the analysis, conclude
+with "---END OF ANALYSIS---" and do not add further commentary.</code></pre>
+<p>Without termination conditions, models may continue generating beyond the useful output, adding unnecessary detail or veering into off-topic content.</p>
+</section>
+</section>
+<section id="the-context-contract-template" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="the-context-contract-template"><span class="header-section-number">5.10</span> The Context Contract Template</h2>
+<p>Here is a reusable template for constructing a Context Contract:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Context Contract Template</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">## 1. Task Definition</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Action</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">analyze</span><span class="kw">,</span><span class="at"> summarize</span><span class="kw">,</span><span class="at"> generate</span><span class="kw">,</span><span class="at"> compare</span><span class="kw">,</span><span class="at"> review</span><span class="kw">,</span><span class="at"> ...</span><span class="kw">]</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Object</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">the following transcript</span><span class="kw">,</span><span class="at"> this code</span><span class="kw">,</span><span class="at"> these data</span><span class="kw">,</span><span class="at"> ...</span><span class="kw">]</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Scope</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">key findings only</span><span class="kw">,</span><span class="at"> all arguments</span><span class="kw">,</span><span class="at"> specific sections</span><span class="kw">,</span><span class="at"> ...</span><span class="kw">]</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Criteria</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">accuracy</span><span class="kw">,</span><span class="at"> completeness</span><span class="kw">,</span><span class="at"> depth</span><span class="kw">,</span><span class="at"> ...</span><span class="kw">]</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Constraints</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">word limit</span><span class="kw">,</span><span class="at"> do not include X</span><span class="kw">,</span><span class="at"> must include</span><span class="ch"> Y</span><span class="kw">,</span><span class="at"> ...</span><span class="kw">]</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">## 2. User Role</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Identity</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">role/title</span><span class="kw">]</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Expertise level</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">beginner</span><span class="kw">,</span><span class="at"> intermediate</span><span class="kw">,</span><span class="at"> expert</span><span class="kw">]</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Goal</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">what the user needs the output for</span><span class="kw">]</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Context</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">relevant background about the user</span><span class="st">'s situation]</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="st">## 3. Model Role</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="st">- Identity: [specialist role]</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="st">- Expertise level: [generalist, specialist, expert]</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a><span class="st">- Perspective: [in whose interest, from what viewpoint]</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="st">- Communication style: [formal, casual, directive, Socratic, ...]</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="st">- Relationship to user: [collaborator, teacher, assistant, critic, ...]</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="st">- Boundaries: [what the model should NOT do or assume]</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="st">## 4. Output Expectations</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="st">- Format: [markdown, JSON, bullet points, prose, ...]</span></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="st">- Structure: [order of sections, required headings, ...]</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a><span class="st">- Length: [word count, paragraph count, ...]</span></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a><span class="st">- Quality attributes: [accuracy, completeness, style, tone, ...]</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="st">- Evaluation criteria: [what makes this a good response]</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="st">## 5. Assumptions and Grounding</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a><span class="st">- Domain assumptions: [what domain knowledge to assume]</span></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a><span class="st">- Knowledge boundaries: [what the model should NOT assume to know]</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a><span class="st">- Provided context: [list of documents, data, or references included]</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a><span class="st">- Constraints: [budget, time, resource, or other constraints]</span></span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a><span class="st">- Termination condition: [when is the task complete?]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This template is a starting point, not a rigid structure. Adapt it to your specific use case. The goal is not to fill every field but to ensure that no critical element is accidentally omitted.</p>
+</section>
+<section id="key-takeaways" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">5.11</span> Key Takeaways</h2>
+<ol type="1">
+<li><p>A Context Contract is the implicit agreement between user and model, encoded entirely through context. It has five elements: task definition, user role, model role, output expectations, and assumptions.</p></li>
+<li><p>Task definition must be unambiguous, testable, and proportional. Vague action verbs and missing scope are the most common failures.</p></li>
+<li><p>User role calibrates the model’s output to the requestor’s expertise and needs. Specify it explicitly rather than relying on inference.</p></li>
+<li><p>Model role should go beyond simple role assignment to specify perspective, priorities, and boundaries. Avoid role conflicts.</p></li>
+<li><p>Output expectations should cover format, quality attributes, and evaluation criteria. Include self-evaluation requirements when appropriate.</p></li>
+<li><p>Assumptions ground the interaction in shared reality. Audit for untethered, implicit, or contradictory assumptions.</p></li>
+<li><p>When interactions fail, perform a Contract Audit: identify the failure mode, map it to a Contract element, hypothesize the fix, test, and verify.</p></li>
+<li><p>In multi-turn interactions, manage contract progression explicitly. Reset the contract when switching tasks.</p></li>
+</ol>
+<p>The Context Contract framework provides the foundation for Part II of this book, where we explore how to frame tasks within context — taking the five elements and translating them into concrete, well-structured prompts.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch03-context-boundaries.html" class="pagination-link" aria-label="Context Boundaries and Context Budget">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch05-intention-to-task.html" class="pagination-link" aria-label="From Intention to Task">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

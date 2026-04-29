@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Examples and Demonstrations – Volume-II-Context-and-Prompt-Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch15-context-ordering-salience.html" rel="next">
+<link href="./ch13-relevant-background.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13-relevant-background.html">Part IV — Context Assembly and Output Contracts</a></li><li class="breadcrumb-item"><a href="./ch14-examples-demonstrations.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume-II-Context-and-Prompt-Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Context as Working World</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-context-before-prompt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Context Before Prompt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-model-sees-only-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-context-boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-context-contract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Task Framing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-intention-to-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-task-types-and-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Task Types and Task Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-goal-input-constraint-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Goal, Input, Constraint, and Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-ambiguity-underspecification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Instruction Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-instructions-behavioral-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-roles-perspectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-constraints-guardrails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-instruction-failure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Context Assembly and Output Contracts</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-relevant-background.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-examples-demonstrations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-context-ordering-salience.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-output-contracts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Multi-Turn Interaction and Failure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-multi-turn-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-prompt-failure-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction-the-teaching-power-of-example" id="toc-introduction-the-teaching-power-of-example" class="nav-link active" data-scroll-target="#introduction-the-teaching-power-of-example"><span class="header-section-number">15.1</span> Introduction: The Teaching Power of Example</a></li>
+  <li><a href="#the-mechanics-of-in-context-learning" id="toc-the-mechanics-of-in-context-learning" class="nav-link" data-scroll-target="#the-mechanics-of-in-context-learning"><span class="header-section-number">15.2</span> The Mechanics of In-Context Learning</a></li>
+  <li><a href="#choosing-good-examples-representative-diverse-and-clear" id="toc-choosing-good-examples-representative-diverse-and-clear" class="nav-link" data-scroll-target="#choosing-good-examples-representative-diverse-and-clear"><span class="header-section-number">15.3</span> Choosing Good Examples: Representative, Diverse, and Clear</a></li>
+  <li><a href="#number-of-examples-vs.-output-quality" id="toc-number-of-examples-vs.-output-quality" class="nav-link" data-scroll-target="#number-of-examples-vs.-output-quality"><span class="header-section-number">15.4</span> Number of Examples vs.&nbsp;Output Quality</a></li>
+  <li><a href="#example-ordering-effects" id="toc-example-ordering-effects" class="nav-link" data-scroll-target="#example-ordering-effects"><span class="header-section-number">15.5</span> Example Ordering Effects</a></li>
+  <li><a href="#implicit-vs.-explicit-demonstration" id="toc-implicit-vs.-explicit-demonstration" class="nav-link" data-scroll-target="#implicit-vs.-explicit-demonstration"><span class="header-section-number">15.6</span> Implicit vs.&nbsp;Explicit Demonstration</a></li>
+  <li><a href="#common-pitfalls-overfitting-to-examples" id="toc-common-pitfalls-overfitting-to-examples" class="nav-link" data-scroll-target="#common-pitfalls-overfitting-to-examples"><span class="header-section-number">15.7</span> Common Pitfalls: Overfitting to Examples</a></li>
+  <li><a href="#conclusion-examples-as-compressed-instruction" id="toc-conclusion-examples-as-compressed-instruction" class="nav-link" data-scroll-target="#conclusion-examples-as-compressed-instruction"><span class="header-section-number">15.8</span> Conclusion: Examples as Compressed Instruction</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13-relevant-background.html">Part IV — Context Assembly and Output Contracts</a></li><li class="breadcrumb-item"><a href="./ch14-examples-demonstrations.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ch14" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction-the-teaching-power-of-example" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="introduction-the-teaching-power-of-example"><span class="header-section-number">15.1</span> Introduction: The Teaching Power of Example</h2>
+<p>Examples are the most powerful tool in the prompt engineer’s arsenal. A single well-chosen example can communicate what paragraphs of instruction cannot: the desired tone, the expected level of detail, the implicit constraints, the output format, and the reasoning patterns the model should emulate. This chapter explores how to design, select, and deploy examples effectively.</p>
+<p>The mechanism underlying this power is <strong>in-context learning (ICL)</strong> : the phenomenon where providing input-output pairs in the prompt conditions the model to produce similar outputs for new inputs. ICL is not true learning — the model’s weights do not change — but it functions as a powerful steering mechanism that shapes the model’s output distribution toward patterns present in the provided examples. Understanding how ICL works is essential to using examples effectively.</p>
+</section>
+<section id="the-mechanics-of-in-context-learning" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="the-mechanics-of-in-context-learning"><span class="header-section-number">15.2</span> The Mechanics of In-Context Learning</h2>
+<p>In-context learning operates through several overlapping mechanisms, and understanding these helps explain why some examples work better than others.</p>
+<p><strong>Pattern matching</strong> is the primary mechanism. When the model sees a sequence of input-output pairs, it infers a latent pattern and applies that pattern to the final, incomplete pair. If you provide examples of customer support emails with formal language and structured problem-resolution formats, the model will tend to produce similar formal, structured responses. The pattern is more powerful than any explicit instruction because it is demonstrated rather than described.</p>
+<p><strong>Distributional steering</strong> shifts the probability of different output tokens. Before seeing examples, the model has a baseline probability distribution over possible outputs. Each example nudges this distribution toward the patterns observed in the examples. This is why a single example can dramatically change output quality — it steers the distribution away from generic completions toward task-specific ones.</p>
+<p><strong>Format priming</strong> establishes the structural template for the output. Examples that use specific formatting (headers, bullet points, code blocks, JSON) prime the model to produce output in that same format. This is why format consistency across examples matters: if your examples mix formats, the model receives conflicting signals about what format to use.</p>
+<p><strong>Task specification through demonstration</strong> is perhaps the most powerful effect. An example can define the task more precisely than any instruction. Instead of saying “Classify this email as spam or not spam, and provide a confidence score,” an example like “Email: ‘Claim your prize now!’ → Classification: Spam, Confidence: 0.95” communicates both the input format, the output structure, and the expected decision boundary simultaneously.</p>
+</section>
+<section id="choosing-good-examples-representative-diverse-and-clear" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="choosing-good-examples-representative-diverse-and-clear"><span class="header-section-number">15.3</span> Choosing Good Examples: Representative, Diverse, and Clear</h2>
+<p>Not all examples are equally effective. The quality of your examples is determined by three criteria.</p>
+<p><strong>Representativeness</strong> means the example accurately reflects the distribution of inputs the model will encounter. If your task involves classifying customer inquiries and 80% are billing questions, then roughly 80% of your examples should be billing questions. A representative set of examples gives the model an accurate prior over the input space, reducing surprise and improving calibration.</p>
+<p>However, representativeness must be balanced against the need to cover edge cases. A purely representative set might omit rare but important categories, leaving the model unprepared when they appear. The best approach is a <strong>stratified sample</strong>: include examples in proportion to their expected frequency, but ensure every category that could appear is represented at least once.</p>
+<p><strong>Diversity</strong> means the examples cover the range of variation within each category. For a text classification task, diverse examples would vary in length, vocabulary, tone, and complexity. Diversity prevents the model from overfitting to narrow features of a single example. If all your positive sentiment examples are short and exclamatory (“Great product! Love it!”), the model may incorrectly classify long, thoughtful positive reviews as negative.</p>
+<p>Diverse examples also help the model learn the <em>boundaries</em> between categories. Showing near-boundary examples — a review that is mostly positive but includes one criticism — helps the model develop nuanced judgment rather than simplistic classification.</p>
+<p><strong>Clarity</strong> means the example clearly demonstrates the desired input-output mapping without ambiguity. Each example should be self-explanatory: given the input and output, a human reader should understand why the output is correct. If an example requires external knowledge to interpret, provide that knowledge alongside it.</p>
+<p>Clarity also means avoiding examples that could be interpreted in multiple ways. If you show an input “The meeting is at 3 PM” and an output “Time: 15:00, Type: business”, the model might not know whether to convert PM times to 24-hour format for all times or only for business meetings. Clear examples remove ambiguity by being explicit about what aspect of the input maps to which feature of the output.</p>
+</section>
+<section id="number-of-examples-vs.-output-quality" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="number-of-examples-vs.-output-quality"><span class="header-section-number">15.4</span> Number of Examples vs.&nbsp;Output Quality</h2>
+<p>The relationship between the number of examples and output quality is not linear. Understanding the shape of this relationship helps you allocate your token budget efficiently.</p>
+<p><strong>Diminishing returns</strong> set in quickly. Research on in-context learning shows that the first 2–4 examples provide the largest improvement in output quality. Additional examples continue to help, but each new example provides less marginal benefit than the previous one. After roughly 8–12 examples, the improvement curve flattens substantially.</p>
+<p><strong>The saturation point</strong> varies by task. Simple classification tasks may saturate at 3–5 examples. Complex generation tasks (writing emails in a specific style, generating code with specific conventions) may benefit from 8–15 examples. The key is to identify the saturation point for your specific task through experimentation: start with 2–3 examples, test, add more, test again, and stop when quality stops improving.</p>
+<p><strong>Diminishing returns from example length</strong> also matter. A single long, detailed example may provide less marginal benefit than several short, targeted examples. Long examples consume more tokens and may introduce noise alongside the signal. When possible, prefer several short, clean examples over one long, messy one.</p>
+<p><strong>Zero-shot vs.&nbsp;few-shot tradeoffs</strong> are worth understanding. Some models (particularly newer and larger ones) can perform well with zero examples if the task is clearly described. Adding examples is not always beneficial — it can constrain the model’s output too rigidly, reducing its ability to handle novel variations. The tradeoff is between precision (examples constrain the output to a narrower, more predictable range) and flexibility (no examples allow the model to draw on its full training distribution).</p>
+<p>A pragmatic approach is to <strong>start zero-shot, add examples only where needed</strong>. If zero-shot performance is acceptable, save the tokens. If the model’s output is inconsistent or misses important constraints, add 2–3 high-quality examples and test again.</p>
+</section>
+<section id="example-ordering-effects" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="example-ordering-effects"><span class="header-section-number">15.5</span> Example Ordering Effects</h2>
+<p>The order in which examples appear has a measurable effect on output quality. Research on primacy and recency effects in LLMs suggests several ordering principles.</p>
+<p><strong>Primacy effects</strong> mean the first examples have disproportionate influence. The model forms its initial understanding of the task pattern from the first few examples, and subsequent examples are interpreted relative to this initial pattern. This means your best, clearest, most representative examples should come first.</p>
+<p><strong>Recency effects</strong> mean the last examples also have strong influence, particularly on surface-level features like format, tone, and specific phrasing. If the last example uses a particular output format, the model is more likely to use that format. This can be used strategically: place the example that most closely matches the desired output format at the end.</p>
+<p><strong>Intermediate examples</strong> exert less influence than either the first or last. This is consistent with the positional attention patterns observed in transformer architectures. The middle of an example sequence is a “low-salience zone” where examples have reduced impact.</p>
+<p><strong>Best practices for ordering</strong> emerge from these findings: - Lead with 2–3 canonical examples that best represent the task. - End with an example that perfectly matches the desired output format and style. - Place edge cases and unusual examples in the middle, where their reduced influence is less likely to skew the overall pattern. - If you have examples of varying quality, place the highest-quality examples at the beginning and end.</p>
+</section>
+<section id="implicit-vs.-explicit-demonstration" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="implicit-vs.-explicit-demonstration"><span class="header-section-number">15.6</span> Implicit vs.&nbsp;Explicit Demonstration</h2>
+<p>Examples communicate on two levels: the explicit level (the input-output mapping) and the implicit level (the reasoning process, the tone, the implied rules). Understanding both levels helps you design more effective demonstrations.</p>
+<p><strong>Explicit demonstrations</strong> show what to produce. They are the raw input-output pairs that define the task. Their power lies in their specificity: they leave little room for misinterpretation of the output structure. However, they do not explain <em>why</em> a particular output is correct, which limits the model’s ability to generalize to novel inputs.</p>
+<p><strong>Implicit demonstrations</strong> communicate how to think about the task. They reveal the reasoning process, the criteria for good output, and the tradeoffs involved. Chain-of-thought examples are the canonical form of implicit demonstration: by showing the reasoning steps between input and output, they teach the model to apply similar reasoning to new inputs. Implicit demonstrations are more powerful for complex tasks where the reasoning path matters, but they consume more tokens and can introduce reasoning errors if the demonstrated reasoning is flawed.</p>
+<p>The <strong>hybrid approach</strong> combines both. Show an input-output pair (explicit demonstration) and annotate it with reasoning cues: “Note that in this example, we prioritized the most recent data because…” This gives the model both the structural template and the reasoning framework.</p>
+<p><strong>Annotation strategies</strong> for hybrid demonstrations include: - Comments within code examples explaining design decisions. - Bullet points after an example summarizing why it is correct. - Chain-of-thought annotations (“Step 1: Identify the main topic. Step 2: Determine sentiment polarity. Step 3: Assign confidence score based on signal strength.”).</p>
+</section>
+<section id="common-pitfalls-overfitting-to-examples" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="common-pitfalls-overfitting-to-examples"><span class="header-section-number">15.7</span> Common Pitfalls: Overfitting to Examples</h2>
+<p>Examples are powerful, which means they can also be dangerous when used poorly.</p>
+<p><strong>Overfitting to example features</strong> occurs when the model latches onto irrelevant features of the examples. If all your examples use male pronouns, the model may assume the task requires male pronouns. If all your examples are short, the model may truncate longer inputs. Overfitting is especially likely when the example set is small and homogeneous.</p>
+<p><strong>Mitigation strategies</strong> include: - Ensuring examples vary across irrelevant features (pronouns, length, formatting style). - Including explicit notes about which features are mandatory and which are variable. - Using a larger, more diverse example set. - Explicitly telling the model which aspects of the examples to emulate and which to ignore.</p>
+<p><strong>Contradictory examples</strong> occur when two examples imply conflicting patterns. If one example shows a formal tone and another shows a casual tone, the model receives mixed signals. Contradictory examples degrade output quality more than missing examples because they create confusion rather than simply lacking signal. Audit your example set for consistency before deployment.</p>
+<p><strong>The example-as-crutch problem</strong> arises when examples are used to compensate for unclear instructions. If you find yourself needing many examples to get acceptable output, consider whether your instructions are sufficiently clear. Sometimes investing in better instructions yields better returns than investing in more examples.</p>
+</section>
+<section id="conclusion-examples-as-compressed-instruction" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="conclusion-examples-as-compressed-instruction"><span class="header-section-number">15.8</span> Conclusion: Examples as Compressed Instruction</h2>
+<p>Examples are not supplementary to instructions — they are a form of compressed instruction that communicates through demonstration rather than description. A well-chosen example conveys task structure, output format, reasoning patterns, and implicit constraints simultaneously, making it one of the most token-efficient tools in prompt design.</p>
+<p>The key to effective examples is intentionality. Each example should earn its place in the prompt by providing signal that instructions alone cannot convey. Examples should be representative, diverse, and clear. They should be ordered to maximize their influence, with the best examples at the beginning and end. And they should be regularly audited for contradictions, overfitting risks, and diminishing returns.</p>
+<p>In the next chapter, we step back from individual elements of context to examine how the overall arrangement of context — order, salience, and density — affects model performance.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch13-relevant-background.html" class="pagination-link" aria-label="Relevant Background and Reference Material">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch15-context-ordering-salience.html" class="pagination-link" aria-label="Context Ordering, Salience, and Dilution">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

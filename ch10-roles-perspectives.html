@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Chapter 10: Roles, Perspectives, and Operating Modes – Volume-II-Context-and-Prompt-Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch11-constraints-guardrails.html" rel="next">
+<link href="./ch09-instructions-behavioral-control.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch09-instructions-behavioral-control.html">Part III — Instruction Architecture</a></li><li class="breadcrumb-item"><a href="./ch10-roles-perspectives.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume-II-Context-and-Prompt-Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Context as Working World</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-context-before-prompt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Context Before Prompt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-model-sees-only-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-context-boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-context-contract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Task Framing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-intention-to-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-task-types-and-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Task Types and Task Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-goal-input-constraint-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Goal, Input, Constraint, and Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-ambiguity-underspecification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Instruction Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-instructions-behavioral-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-roles-perspectives.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-constraints-guardrails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-instruction-failure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Context Assembly and Output Contracts</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-relevant-background.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-examples-demonstrations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-context-ordering-salience.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-output-contracts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Multi-Turn Interaction and Failure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-multi-turn-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-prompt-failure-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-role-as-behavioral-anchor" id="toc-the-role-as-behavioral-anchor" class="nav-link active" data-scroll-target="#the-role-as-behavioral-anchor"><span class="header-section-number">11.1</span> The Role as Behavioral Anchor</a></li>
+  <li><a href="#the-mechanism-of-role-activation" id="toc-the-mechanism-of-role-activation" class="nav-link" data-scroll-target="#the-mechanism-of-role-activation"><span class="header-section-number">11.2</span> The Mechanism of Role Activation</a></li>
+  <li><a href="#a-taxonomy-of-role-types" id="toc-a-taxonomy-of-role-types" class="nav-link" data-scroll-target="#a-taxonomy-of-role-types"><span class="header-section-number">11.3</span> A Taxonomy of Role Types</a>
+  <ul class="collapse">
+  <li><a href="#domain-expert-roles" id="toc-domain-expert-roles" class="nav-link" data-scroll-target="#domain-expert-roles"><span class="header-section-number">11.3.1</span> Domain Expert Roles</a></li>
+  <li><a href="#critical-evaluator-roles" id="toc-critical-evaluator-roles" class="nav-link" data-scroll-target="#critical-evaluator-roles"><span class="header-section-number">11.3.2</span> Critical Evaluator Roles</a></li>
+  <li><a href="#tutor-and-educator-roles" id="toc-tutor-and-educator-roles" class="nav-link" data-scroll-target="#tutor-and-educator-roles"><span class="header-section-number">11.3.3</span> Tutor and Educator Roles</a></li>
+  <li><a href="#assistant-and-collaborator-roles" id="toc-assistant-and-collaborator-roles" class="nav-link" data-scroll-target="#assistant-and-collaborator-roles"><span class="header-section-number">11.3.4</span> Assistant and Collaborator Roles</a></li>
+  <li><a href="#advisor-and-consultant-roles" id="toc-advisor-and-consultant-roles" class="nav-link" data-scroll-target="#advisor-and-consultant-roles"><span class="header-section-number">11.3.5</span> Advisor and Consultant Roles</a></li>
+  </ul></li>
+  <li><a href="#perspective-taking-and-response-quality" id="toc-perspective-taking-and-response-quality" class="nav-link" data-scroll-target="#perspective-taking-and-response-quality"><span class="header-section-number">11.4</span> Perspective-Taking and Response Quality</a></li>
+  <li><a href="#operating-modes-analytical-versus-creative" id="toc-operating-modes-analytical-versus-creative" class="nav-link" data-scroll-target="#operating-modes-analytical-versus-creative"><span class="header-section-number">11.5</span> Operating Modes: Analytical Versus Creative</a>
+  <ul class="collapse">
+  <li><a href="#analytical-mode" id="toc-analytical-mode" class="nav-link" data-scroll-target="#analytical-mode"><span class="header-section-number">11.5.1</span> Analytical Mode</a></li>
+  <li><a href="#creative-mode" id="toc-creative-mode" class="nav-link" data-scroll-target="#creative-mode"><span class="header-section-number">11.5.2</span> Creative Mode</a></li>
+  <li><a href="#balancing-modes" id="toc-balancing-modes" class="nav-link" data-scroll-target="#balancing-modes"><span class="header-section-number">11.5.3</span> Balancing Modes</a></li>
+  <li><a href="#concise-versus-detailed" id="toc-concise-versus-detailed" class="nav-link" data-scroll-target="#concise-versus-detailed"><span class="header-section-number">11.5.4</span> Concise Versus Detailed</a></li>
+  </ul></li>
+  <li><a href="#changing-roles-mid-interaction" id="toc-changing-roles-mid-interaction" class="nav-link" data-scroll-target="#changing-roles-mid-interaction"><span class="header-section-number">11.6</span> Changing Roles Mid-Interaction</a></li>
+  <li><a href="#limitations-and-risks-of-role-framing" id="toc-limitations-and-risks-of-role-framing" class="nav-link" data-scroll-target="#limitations-and-risks-of-role-framing"><span class="header-section-number">11.7</span> Limitations and Risks of Role Framing</a></li>
+  <li><a href="#designing-role-based-interaction-systems" id="toc-designing-role-based-interaction-systems" class="nav-link" data-scroll-target="#designing-role-based-interaction-systems"><span class="header-section-number">11.8</span> Designing Role-Based Interaction Systems</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">11.9</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch09-instructions-behavioral-control.html">Part III — Instruction Architecture</a></li><li class="breadcrumb-item"><a href="./ch10-roles-perspectives.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ch10" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-role-as-behavioral-anchor" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="the-role-as-behavioral-anchor"><span class="header-section-number">11.1</span> The Role as Behavioral Anchor</h2>
+<p>Instructions tell a model <em>what to do</em>. Roles tell a model <em>who to be</em>. This distinction matters because language models are not blank slates — they are trained on a vast corpus of human text that encodes countless social roles, professional personas, and communicative stances. When we assign a role to the model, we are not simply adding flavor text. We are activating a cluster of behavioral priors — implicit knowledge about how that role speaks, what it values, how it structures information, and what it considers important.</p>
+<p>Role assignment is one of the most high-leverage techniques in prompt architecture. A well-chosen role can improve output quality more than additional instructions, because the role carries with it a constellation of behavioral norms that the model has learned from training data. The prompt architect does not need to spell out every nuance of how a cardiologist communicates; invoking the cardiologist role activates the model’s latent understanding of medical discourse, diagnostic reasoning, professional caution, and evidence-based language.</p>
+<p>This chapter examines the mechanics of role assignment, the taxonomy of available roles, and the strategic considerations for choosing and shifting roles across an interaction.</p>
+</section>
+<section id="the-mechanism-of-role-activation" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="the-mechanism-of-role-activation"><span class="header-section-number">11.2</span> The Mechanism of Role Activation</h2>
+<p>Understanding why role assignment works requires a brief look at how language models process identity cues. A role assignment functions as a <strong>behavioral anchor</strong> — a fixed point around which the model organizes its response generation.</p>
+<p>When a prompt begins with “You are a expert data scientist,” several things happen in the model’s internal representation:</p>
+<ol type="1">
+<li><p><strong>Register matching.</strong> The model adjusts its linguistic register — vocabulary, sentence complexity, hedging behavior — to match the learned distribution of data scientists in its training data. Data scientists use domain-specific terminology, cite statistical evidence, and express uncertainty with calibrated precision.</p></li>
+<li><p><strong>Goal inference.</strong> The model infers goals associated with the role. An expert data scientist aims to provide accurate, actionable insights based on data. This inferred goal becomes a secondary objective that shapes output alongside the explicit instructions.</p></li>
+<li><p><strong>Constraint awareness.</strong> The model activates role-appropriate constraints. A data scientist does not make claims without evidence, does not speculate beyond the data, and does not use emotional language.</p></li>
+<li><p><strong>Audience modeling.</strong> The role implies a typical audience. A data scientist addressing a business stakeholder communicates differently than one addressing a peer researcher. The model adjusts output to match the implied audience.</p></li>
+</ol>
+<p>This activation happens automatically and implicitly. The prompt architect does not need to specify each of these dimensions; the role carries them as learned associations.</p>
+</section>
+<section id="a-taxonomy-of-role-types" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="a-taxonomy-of-role-types"><span class="header-section-number">11.3</span> A Taxonomy of Role Types</h2>
+<p>Not all roles are equally effective, and different tasks benefit from different role types. The following taxonomy organizes roles by their functional characteristics:</p>
+<section id="domain-expert-roles" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="domain-expert-roles"><span class="header-section-number">11.3.1</span> Domain Expert Roles</h3>
+<p>“You are a cardiologist.” “You are a constitutional lawyer.” “You are a DevOps engineer.”</p>
+<p>Domain expert roles are the most common and generally the most effective. They provide strong behavioral priors across all dimensions — register, goals, constraints, and audience. They work best when:</p>
+<ul>
+<li>The task requires specialized knowledge or terminology.</li>
+<li>The output must carry professional authority.</li>
+<li>The domain has well-established discursive norms.</li>
+</ul>
+<p><strong>Limitations:</strong> Domain experts can be overconfident in their domain. A model prompted as a lawyer may generate legal citations that sound plausible but are fabricated. The domain role amplifies the model’s tendency to produce convincing-sounding but unverified content.</p>
+</section>
+<section id="critical-evaluator-roles" class="level3" data-number="11.3.2">
+<h3 data-number="11.3.2" class="anchored" data-anchor-id="critical-evaluator-roles"><span class="header-section-number">11.3.2</span> Critical Evaluator Roles</h3>
+<p>“You are a fact-checker.” “You are a peer reviewer.” “You are a skeptical analyst.”</p>
+<p>Critical evaluator roles prime the model to identify flaws, gaps, and inconsistencies rather than to generate or endorse content. These roles are invaluable for:</p>
+<ul>
+<li>Reviewing model-generated output for quality assurance.</li>
+<li>Analyzing arguments for logical fallacies.</li>
+<li>Identifying risks or edge cases in a plan.</li>
+</ul>
+<p><strong>Limitations:</strong> A critical evaluator role can become excessively negative. The model may find flaws that do not exist. Balancing with an instruction to “balance critique with constructive observation” can mitigate this.</p>
+</section>
+<section id="tutor-and-educator-roles" class="level3" data-number="11.3.3">
+<h3 data-number="11.3.3" class="anchored" data-anchor-id="tutor-and-educator-roles"><span class="header-section-number">11.3.3</span> Tutor and Educator Roles</h3>
+<p>“You are a patient tutor.” “You are a professor of computer science.” “You are a guide.”</p>
+<p>Tutor roles prioritize explanation, scaffolding, and learner adaptation. They are characterized by:</p>
+<ul>
+<li>Breaking complex topics into digestible steps.</li>
+<li>Using analogies and examples.</li>
+<li>Checking for understanding.</li>
+<li>Adjusting complexity based on the learner’s level.</li>
+</ul>
+<p><strong>Limitations:</strong> Tutor roles can be overly pedagogical, producing explanations that are longer than necessary. They may also assume a knowledge level that does not match the actual user.</p>
+</section>
+<section id="assistant-and-collaborator-roles" class="level3" data-number="11.3.4">
+<h3 data-number="11.3.4" class="anchored" data-anchor-id="assistant-and-collaborator-roles"><span class="header-section-number">11.3.4</span> Assistant and Collaborator Roles</h3>
+<p>“You are a helpful assistant.” “You are a research assistant.” “You are a thought partner.”</p>
+<p>These roles position the model as a supportive collaborator rather than an authority figure. They are appropriate for:</p>
+<ul>
+<li>Brainstorming and ideation sessions.</li>
+<li>Iterative refinement of ideas.</li>
+<li>Tasks where the human retains decision-making authority.</li>
+</ul>
+<p><strong>Limitations:</strong> Assistant roles can be overly deferential, failing to flag problems or offer critical feedback when needed. Adding “You are a thoughtful and honest assistant who points out potential issues” preserves collaboration while adding criticality.</p>
+</section>
+<section id="advisor-and-consultant-roles" class="level3" data-number="11.3.5">
+<h3 data-number="11.3.5" class="anchored" data-anchor-id="advisor-and-consultant-roles"><span class="header-section-number">11.3.5</span> Advisor and Consultant Roles</h3>
+<p>“You are a strategic advisor.” “You are a management consultant.” “You are a policy analyst.”</p>
+<p>Advisor roles bridge expert and assistant roles. They offer expert guidance but frame it as recommendations rather than facts. They are ideal for:</p>
+<ul>
+<li>Decision support scenarios.</li>
+<li>Strategic planning.</li>
+<li>Situations where multiple options exist with trade-offs.</li>
+</ul>
+<p><strong>Limitations:</strong> Advisor roles may produce overly cautious or hedged language, reducing decisiveness. If confident recommendations are needed, an expert role may be preferable.</p>
+</section>
+</section>
+<section id="perspective-taking-and-response-quality" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="perspective-taking-and-response-quality"><span class="header-section-number">11.4</span> Perspective-Taking and Response Quality</h2>
+<p>Beyond static role assignment, the model can be asked to adopt specific <strong>perspectives</strong> — viewing the task through a particular lens that may differ from its default stance.</p>
+<p>Perspective-taking instructions include:</p>
+<p>“Analyze this problem from the perspective of a startup founder.” “Write this as if you are a customer who had a negative experience.” “Consider this policy through the lens of an environmental regulator.”</p>
+<p>Perspective-taking improves response quality in several ways:</p>
+<p><strong>Reducing default bias.</strong> Models have a default perspective — typically neutral, helpful, and consensus-oriented. Perspective-taking forces the model out of this default, producing more distinctive and situationally appropriate outputs.</p>
+<p><strong>Revealing blind spots.</strong> By explicitly adopting multiple perspectives in sequence, the prompt architect can surface considerations that a single-perspective analysis would miss. This is valuable for risk assessment, stakeholder analysis, and creative problem-solving.</p>
+<p><strong>Generating contrast.</strong> Comparing outputs from different perspectives can reveal how framing affects conclusions. This meta-insight is useful for teaching critical thinking or for analyzing how different stakeholders might react to a proposal.</p>
+<p>The effectiveness of perspective-taking depends on how richly the perspective is described. A bare instruction — “Take the perspective of a regulator” — is less effective than one that provides contextual cues: “You are a regulator at the Environmental Protection Agency reviewing a new manufacturing process. Your primary concerns are compliance, public safety, and long-term environmental impact.”</p>
+</section>
+<section id="operating-modes-analytical-versus-creative" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="operating-modes-analytical-versus-creative"><span class="header-section-number">11.5</span> Operating Modes: Analytical Versus Creative</h2>
+<p>Roles define identity; operating modes define the cognitive stance toward the task. The two most important mode dimensions are the analytical-creative spectrum and the concise-detailed spectrum.</p>
+<section id="analytical-mode" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="analytical-mode"><span class="header-section-number">11.5.1</span> Analytical Mode</h3>
+<p>In analytical mode, the model prioritizes logic, evidence, structure, and precision. Outputs are organized, caveated, and grounded in the provided information. Analytical mode is ideal for:</p>
+<ul>
+<li>Data analysis and interpretation.</li>
+<li>Decision-making with explicit trade-offs.</li>
+<li>Technical documentation.</li>
+<li>Risk assessment.</li>
+</ul>
+<p><strong>Triggering analytical mode:</strong> “Analyze this systematically. Support each claim with evidence. Structure your response as a logical argument with premises, reasoning, and conclusions.”</p>
+</section>
+<section id="creative-mode" class="level3" data-number="11.5.2">
+<h3 data-number="11.5.2" class="anchored" data-anchor-id="creative-mode"><span class="header-section-number">11.5.2</span> Creative Mode</h3>
+<p>In creative mode, the model prioritizes novelty, fluency, imagery, and engagement. Outputs are more varied, less predictable, and often more engaging. Creative mode is ideal for:</p>
+<ul>
+<li>Generating marketing copy.</li>
+<li>Brainstorming product ideas.</li>
+<li>Writing narrative or illustrative content.</li>
+<li>Exploring possibilities beyond the obvious.</li>
+</ul>
+<p><strong>Triggering creative mode:</strong> “Think outside the box. Generate novel and unexpected ideas. Prioritize creativity over practicality. Let your imagination range freely.”</p>
+</section>
+<section id="balancing-modes" class="level3" data-number="11.5.3">
+<h3 data-number="11.5.3" class="anchored" data-anchor-id="balancing-modes"><span class="header-section-number">11.5.3</span> Balancing Modes</h3>
+<p>Many tasks benefit from both modes. A common pattern is to begin in creative mode to generate options and then switch to analytical mode to evaluate them:</p>
+<pre><code>First, brainstorm at least 10 possible approaches to reducing customer churn.
+Be creative — include ideas that might seem impractical.
+After generating the list, analyze each approach for feasibility, cost,
+and expected impact. Present your final recommendation with rationale.</code></pre>
+<p>This sequential mode switching leverages the strengths of each mode while mitigating their respective weaknesses: creative mode’s lack of rigor and analytical mode’s lack of novelty.</p>
+</section>
+<section id="concise-versus-detailed" class="level3" data-number="11.5.4">
+<h3 data-number="11.5.4" class="anchored" data-anchor-id="concise-versus-detailed"><span class="header-section-number">11.5.4</span> Concise Versus Detailed</h3>
+<p>The second major mode dimension is information density:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concise</th>
+<th>Detailed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Summarize in 2-3 sentences.”</td>
+<td>“Provide a comprehensive analysis.”</td>
+</tr>
+<tr class="even">
+<td>“List key points only.”</td>
+<td>“Elaborate on each point with examples.”</td>
+</tr>
+<tr class="odd">
+<td>“Use bullet points.”</td>
+<td>“Write in full paragraphs.”</td>
+</tr>
+<tr class="even">
+<td>“TL;DR format.”</td>
+<td>“Include background, methodology, and implications.”</td>
+</tr>
+</tbody>
+</table>
+<p>The choice depends on the user’s context and the medium of interaction. A busy executive scanning a dashboard needs concise mode. A researcher evaluating a methodology needs detailed mode.</p>
+</section>
+</section>
+<section id="changing-roles-mid-interaction" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="changing-roles-mid-interaction"><span class="header-section-number">11.6</span> Changing Roles Mid-Interaction</h2>
+<p>Long interactions often benefit from role shifts. A single role may not suit all phases of a complex task. The prompt architect can introduce role changes through explicit transition statements:</p>
+<p>“In the first phase, act as a creative strategist and generate bold ideas. After I signal ‘EVALUATE,’ shift to the role of a risk-averse operations manager and critique each idea for practical feasibility.”</p>
+<p><strong>Principles for effective role switching:</strong></p>
+<p><strong>Clear transition signals.</strong> Use explicit markers — “Now switch to the role of…” — rather than relying on the model to infer a role change from context. Role inertia is strong, and the model will tend to persist in its original role absent an explicit signal.</p>
+<p><strong>Role deactivation.</strong> When switching roles, acknowledge the departure from the previous role: “Set aside the creative strategist role. You are now a risk analyst.” This helps the model disengage from the prior behavioral priors.</p>
+<p><strong>Role stacking.</strong> For complex scenarios, multiple roles can be active simultaneously: “You are a cybersecurity expert writing a report for a non-technical executive committee. Maintain expert depth while ensuring accessibility.” This stacks the domain expert role with an audience-awareness modifier.</p>
+<p><strong>Sequential role ensembles.</strong> For evaluation tasks, consider using multiple roles in sequence to generate diverse assessments of the same material, then synthesize the results. This produces more robust evaluations than any single role could provide.</p>
+</section>
+<section id="limitations-and-risks-of-role-framing" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="limitations-and-risks-of-role-framing"><span class="header-section-number">11.7</span> Limitations and Risks of Role Framing</h2>
+<p>Role assignment is powerful, but it is not without risks. Prompt architects must be aware of several limitations:</p>
+<p><strong>Role hallucination.</strong> A model assigned a specific expert role may fabricate credentials, citations, or data that it believes are consistent with that role. The more specific the role, the greater the pressure to produce role-consistent output, even when the model lacks the underlying knowledge.</p>
+<p><strong>Stereotype amplification.</strong> Roles are based on the model’s training distribution, which includes stereotypes and biases. An “aggressive salesperson” role may produce pushy or manipulative language. A “compassionate nurse” role may default to feminine-coded language. Prompt architects should review role assignments for unintended stereotypical content.</p>
+<p><strong>Role rigidity.</strong> Once a role is established, the model may resist instructions that conflict with the role’s behavioral priors. A “skeptical analyst” asked to “enthusiastically endorse” a proposal may produce qualified or hedged enthusiasm. Role and instruction must be aligned.</p>
+<p><strong>Over-role.</strong> An overly specific or dramatic role — “You are a Nobel Prize-winning physicist who also happens to be a master chef” — can distract the model or produce inconsistent behavior as it tries to reconcile contradictory role priors.</p>
+</section>
+<section id="designing-role-based-interaction-systems" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="designing-role-based-interaction-systems"><span class="header-section-number">11.8</span> Designing Role-Based Interaction Systems</h2>
+<p>For production systems, role design should be treated as a systematic process:</p>
+<ol type="1">
+<li><p><strong>Task analysis.</strong> Decompose the task into phases. What cognitive stance is needed in each phase?</p></li>
+<li><p><strong>Role selection.</strong> For each phase, select a role that provides the appropriate behavioral priors. Test 2-3 alternative roles empirically.</p></li>
+<li><p><strong>Role specification.</strong> Write the role assignment with sufficient richness to activate the desired priors, but without extraneous detail that could introduce noise.</p></li>
+<li><p><strong>Role transition design.</strong> Plan how the model will transition between roles. Design explicit transition prompts.</p></li>
+<li><p><strong>Role evaluation.</strong> Measure whether the role improves output quality relative to a no-role baseline. If not, simplify or discard.</p></li>
+</ol>
+</section>
+<section id="summary" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">11.9</span> Summary</h2>
+<p>Roles are among the most powerful tools in the prompt architect’s repertoire. By activating the model’s latent knowledge of professional and social personas, a well-chosen role can improve output quality across register, goals, constraints, and audience awareness — without expanding the instruction set. The taxonomy of role types (domain expert, critic, tutor, assistant, advisor) provides a vocabulary for matching roles to tasks. Perspective-taking and operating modes add further dimensions of behavioral control, while mid-interaction role switching enables complex multi-phase workflows. The risks — hallucination, stereotyping, rigidity — require vigilance, but they do not diminish the fundamental value of roles as behavioral anchors.</p>
+<p>In the next chapter, we will examine the complementary concept of constraints: how explicit guardrails, scope definitions, and instruction hierarchies work alongside roles to direct model behavior with precision and safety.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch09-instructions-behavioral-control.html" class="pagination-link" aria-label="Chapter 9: Instructions as Behavioral Control">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch11-constraints-guardrails.html" class="pagination-link" aria-label="Chapter 11: Constraints, Guardrails, and Instruction Hierarchy">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

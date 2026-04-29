@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Output Contracts and Acceptance Criteria – Volume-II-Context-and-Prompt-Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch17-multi-turn-refinement.html" rel="next">
+<link href="./ch15-context-ordering-salience.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13-relevant-background.html">Part IV — Context Assembly and Output Contracts</a></li><li class="breadcrumb-item"><a href="./ch16-output-contracts.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume-II-Context-and-Prompt-Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Context as Working World</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-context-before-prompt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Context Before Prompt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-model-sees-only-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-context-boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-context-contract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Task Framing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-intention-to-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-task-types-and-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Task Types and Task Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-goal-input-constraint-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Goal, Input, Constraint, and Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-ambiguity-underspecification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Instruction Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-instructions-behavioral-control.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-roles-perspectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-constraints-guardrails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-instruction-failure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Context Assembly and Output Contracts</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-relevant-background.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-examples-demonstrations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-context-ordering-salience.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-output-contracts.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Multi-Turn Interaction and Failure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-multi-turn-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-prompt-failure-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction-defining-what-success-looks-like" id="toc-introduction-defining-what-success-looks-like" class="nav-link active" data-scroll-target="#introduction-defining-what-success-looks-like"><span class="header-section-number">17.1</span> Introduction: Defining What Success Looks Like</a></li>
+  <li><a href="#defining-the-output-contract" id="toc-defining-the-output-contract" class="nav-link" data-scroll-target="#defining-the-output-contract"><span class="header-section-number">17.2</span> Defining the Output Contract</a></li>
+  <li><a href="#specifying-format-with-precision" id="toc-specifying-format-with-precision" class="nav-link" data-scroll-target="#specifying-format-with-precision"><span class="header-section-number">17.3</span> Specifying Format with Precision</a></li>
+  <li><a href="#granularity-control-summary-vs.-detailed-vs.-exhaustive" id="toc-granularity-control-summary-vs.-detailed-vs.-exhaustive" class="nav-link" data-scroll-target="#granularity-control-summary-vs.-detailed-vs.-exhaustive"><span class="header-section-number">17.4</span> Granularity Control: Summary vs.&nbsp;Detailed vs.&nbsp;Exhaustive</a></li>
+  <li><a href="#completeness-criteria-and-coverage-requirements" id="toc-completeness-criteria-and-coverage-requirements" class="nav-link" data-scroll-target="#completeness-criteria-and-coverage-requirements"><span class="header-section-number">17.5</span> Completeness Criteria and Coverage Requirements</a></li>
+  <li><a href="#reasoning-visibility-chain-of-thought-step-by-step-and-confidence" id="toc-reasoning-visibility-chain-of-thought-step-by-step-and-confidence" class="nav-link" data-scroll-target="#reasoning-visibility-chain-of-thought-step-by-step-and-confidence"><span class="header-section-number">17.6</span> Reasoning Visibility: Chain-of-Thought, Step-by-Step, and Confidence</a></li>
+  <li><a href="#evaluating-output-quality-against-acceptance-criteria" id="toc-evaluating-output-quality-against-acceptance-criteria" class="nav-link" data-scroll-target="#evaluating-output-quality-against-acceptance-criteria"><span class="header-section-number">17.7</span> Evaluating Output Quality Against Acceptance Criteria</a></li>
+  <li><a href="#common-output-contract-failures" id="toc-common-output-contract-failures" class="nav-link" data-scroll-target="#common-output-contract-failures"><span class="header-section-number">17.8</span> Common Output Contract Failures</a></li>
+  <li><a href="#conclusion-contracts-enable-engineering" id="toc-conclusion-contracts-enable-engineering" class="nav-link" data-scroll-target="#conclusion-contracts-enable-engineering"><span class="header-section-number">17.9</span> Conclusion: Contracts Enable Engineering</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch13-relevant-background.html">Part IV — Context Assembly and Output Contracts</a></li><li class="breadcrumb-item"><a href="./ch16-output-contracts.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ch16" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction-defining-what-success-looks-like" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="introduction-defining-what-success-looks-like"><span class="header-section-number">17.1</span> Introduction: Defining What Success Looks Like</h2>
+<p>Every prompt has an implicit goal, but the most reliable prompts make that goal explicit through a well-defined output contract. An output contract specifies not just what the model should produce, but how it should be structured, how detailed it should be, what format it should follow, and how its quality should be evaluated. This chapter provides a systematic framework for defining, communicating, and enforcing output contracts.</p>
+<p>The concept of an output contract draws from software engineering’s design-by-contract paradigm: the prompt specifies what the model must deliver, and the model’s output can be validated against that specification. A well-defined contract transforms prompt engineering from an art into an engineering discipline, enabling systematic testing, debugging, and improvement.</p>
+</section>
+<section id="defining-the-output-contract" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="defining-the-output-contract"><span class="header-section-number">17.2</span> Defining the Output Contract</h2>
+<p>An output contract has four dimensions: <strong>format</strong>, <strong>granularity</strong>, <strong>completeness</strong>, and <strong>reasoning visibility</strong>. Each dimension must be explicitly addressed for the contract to be effective.</p>
+<p><strong>Format</strong> specifies the structural container for the output. Will the model produce JSON, Markdown, plain text, YAML, XML, a specific table layout, or a combination of formats? Format specification should be precise enough that a human could unambiguously determine whether a given output conforms. Vague format instructions like “output the results in a structured way” are not contracts; they are wishes.</p>
+<p>A good format specification includes: - The exact structure (field names, nesting, ordering). - Data types for each field (string, integer, array, enum). - Constraints on values (allowed values, length limits, format patterns). - Optional vs.&nbsp;required fields. - Handling of edge cases (null values, empty arrays, error conditions).</p>
+<p><strong>Granularity</strong> controls the level of detail. Should the model produce a summary, a detailed analysis, or an exhaustive treatment? Granularity specifications prevent the two most common output failures: outputs that are too vague to be useful and outputs that are so detailed they are impractical. Granularity should be specified relative to the task requirements, not the model’s capabilities.</p>
+<p><strong>Completeness</strong> defines what constitutes a finished output. Does the model need to address every item in a list? Should it flag items it cannot process? What constitutes sufficient coverage? Completeness criteria prevent the model from “cherry-picking” easy items while ignoring difficult ones, a common failure pattern in multi-item tasks.</p>
+<p><strong>Reasoning visibility</strong> specifies whether and how the model should show its work. Should the output include chain-of-thought reasoning? Should confidence scores be provided? Should alternative interpretations be discussed? Reasoning visibility requirements should balance the need for interpretability against the token and time costs of producing visible reasoning.</p>
+</section>
+<section id="specifying-format-with-precision" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="specifying-format-with-precision"><span class="header-section-number">17.3</span> Specifying Format with Precision</h2>
+<p>Format specification is the most technical dimension of output contracts, and the one where precision matters most. The following techniques produce robust format specifications.</p>
+<p><strong>Schema definitions</strong> are the gold standard for structured output. By providing an explicit schema – in JSON Schema, as a type definition, or as a structured template – you give the model a precise target to aim for. Schemas also enable automated validation, allowing you to check output conformance programmatically.</p>
+<p>Example:</p>
+<pre><code>Output the result as a JSON object with the following schema:
+{
+  "summary": string (2-3 sentences),
+  "classification": enum ["positive", "negative", "neutral"],
+  "confidence": number (0.0 to 1.0),
+  "key_points": array of strings (max 5),
+  "requires_escalation": boolean
+}</code></pre>
+<p><strong>Template filling</strong> provides a partially completed output structure that the model fills in. This is particularly effective for ensuring consistent structure across multiple outputs. Templates can include placeholder text, instruction comments, or explicit markers for where content should be inserted.</p>
+<p><strong>Format examples</strong> show the model what correct output looks like. A single example of properly formatted output is often more effective than a detailed description of the format. Examples communicate format through demonstration, leveraging the in-context learning mechanisms discussed in Chapter 14.</p>
+<p><strong>Format constraints</strong> should specify not just what is allowed but what is prohibited. If the model should not include explanations outside the specified structure, say so explicitly. If code blocks should not contain line numbers, say so. Prohibitions are often more important than permissions because models default to including explanatory text around structured output.</p>
+</section>
+<section id="granularity-control-summary-vs.-detailed-vs.-exhaustive" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="granularity-control-summary-vs.-detailed-vs.-exhaustive"><span class="header-section-number">17.4</span> Granularity Control: Summary vs.&nbsp;Detailed vs.&nbsp;Exhaustive</h2>
+<p>Granularity is a continuum, and specifying the right point on that continuum requires understanding the task’s decision-making needs.</p>
+<p><strong>Summary-level output</strong> (1–3 sentences, or 50–100 words) is appropriate when the consumer needs a quick understanding and will drill into details only if needed. Summaries work well for dashboards, notifications, status reports, and executive briefings. The risk of summary-level output is that it may omit important nuance or edge cases.</p>
+<p><strong>Detailed output</strong> (one paragraph to one page) provides sufficient depth for informed decision-making without overwhelming the consumer. This is the default granularity for most analysis tasks, report generation, and explanation tasks. Detailed output should be structured to support scanning: headings, bullet points, and clear topic sentences.</p>
+<p><strong>Exhaustive output</strong> covers every relevant aspect, including edge cases, exceptions, and alternatives. Exhaustive output is appropriate for compliance documentation, audit trails, safety-critical analyses, and any context where missing an item could have serious consequences. The risk of exhaustive output is that it becomes impractical to consume and may obscure the most important findings among less critical details.</p>
+<p><strong>Multi-granularity output</strong> combines multiple levels in a single response. A typical pattern is an executive summary at the top, followed by detailed sections, with an appendix for exhaustive data. This approach serves multiple audiences and use cases simultaneously, but it consumes more tokens and requires careful structuring to prevent redundancy.</p>
+</section>
+<section id="completeness-criteria-and-coverage-requirements" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="completeness-criteria-and-coverage-requirements"><span class="header-section-number">17.5</span> Completeness Criteria and Coverage Requirements</h2>
+<p>Completeness is about ensuring the model addresses everything it should and ignores nothing it should not.</p>
+<p><strong>Exhaustive coverage</strong> requires the model to process every item in a defined set. For a task that asks the model to analyze 20 customer feedback comments, exhaustive coverage means all 20 must be addressed. The specification should include a coverage check: “You must analyze each of the 20 comments listed below. Do not skip any. If you cannot analyze a comment, state why.”</p>
+<p><strong>Threshold-based coverage</strong> specifies a minimum level of coverage. “Classify at least 90% of the following emails as spam or not spam. For any email you cannot classify, explain why.” Threshold-based coverage is useful when some items may be genuinely ambiguous but the model should still attempt most of them.</p>
+<p><strong>Selective coverage</strong> instructs the model to address only items meeting certain criteria. “Analyze only the comments with a rating of 3 or below.” Selective coverage requires the model to first filter, then process. The specification must make the selection criteria unambiguous.</p>
+<p><strong>Gap reporting</strong> requires the model to report what it could not do. “For any item you cannot process, list it in an ‘unprocessed’ array with the reason.” Gap reporting prevents the model from silently ignoring difficult items, which is one of the most common output failures.</p>
+</section>
+<section id="reasoning-visibility-chain-of-thought-step-by-step-and-confidence" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="reasoning-visibility-chain-of-thought-step-by-step-and-confidence"><span class="header-section-number">17.6</span> Reasoning Visibility: Chain-of-Thought, Step-by-Step, and Confidence</h2>
+<p>Requiring visible reasoning serves two purposes: it improves output quality by encouraging systematic thinking, and it enables human reviewers to verify the model’s reasoning path.</p>
+<p><strong>Chain-of-thought (CoT) prompting</strong> asks the model to externalize its reasoning process before producing the final answer. CoT is particularly effective for mathematical, logical, and multi-step reasoning tasks. The standard pattern is: “Let’s think step by step. For each step, explain your reasoning before moving to the next step.”</p>
+<p><strong>Structured step-by-step</strong> provides a template for reasoning:</p>
+<pre><code>Step 1: [Identify the key elements of the problem]
+Step 2: [Determine which rules or principles apply]
+Step 3: [Apply the rules to the specific case]
+Step 4: [Check the result for consistency]
+Final Answer: [Your conclusion]</code></pre>
+<p>This structure is more constraining than free-form CoT but produces more consistent and auditable reasoning.</p>
+<p><strong>Confidence scoring</strong> adds a metacognitive layer to the output. Requiring the model to provide a confidence score for each output element enables downstream systems to handle uncertainty appropriately. Confidence scores should be calibrated with explicit guidance: “Provide a confidence score from 0.0 (no confidence) to 1.0 (absolute certainty). A score of 0.8 means you believe the answer is correct but acknowledge a non-trivial chance of error.”</p>
+<p><strong>The cost-benefit of visible reasoning</strong> must be considered. Visible reasoning consumes tokens, increases latency, and can sometimes lead the model to over-explain or second-guess itself. The decision to require visible reasoning should be based on whether the task benefits from the discipline it imposes and whether the output will be reviewed by humans who need to understand the reasoning path.</p>
+</section>
+<section id="evaluating-output-quality-against-acceptance-criteria" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="evaluating-output-quality-against-acceptance-criteria"><span class="header-section-number">17.7</span> Evaluating Output Quality Against Acceptance Criteria</h2>
+<p>An output contract is only useful if you can verify whether it has been met. Acceptance criteria provide the yardstick.</p>
+<p><strong>Automated validation</strong> checks conformance to the format specification programmatically. JSON Schema validators, format checkers, and regular expression tests can verify structure, data types, and value constraints before human review. Automated validation catches the most common output failures – incorrect format, missing fields, invalid values – with negligible cost.</p>
+<p><strong>Content quality criteria</strong> assess the substantive quality of the output. These criteria are harder to automate but essential: - Accuracy: Is the factual content correct? - Relevance: Does the output address the specified task? - Completeness: Does it cover all required elements? - Consistency: Is the output internally consistent? - Actionability: Can the output be used directly without further processing?</p>
+<p><strong>Acceptance thresholds</strong> define how good is good enough. “The output must pass all automated validations and achieve a minimum score of 4/5 on relevance and accuracy as judged by a human reviewer.” Thresholds make quality assessment objective and repeatable.</p>
+<p><strong>Regression testing</strong> compares current output against previous outputs or baseline expectations. If a prompt change degrades output quality on acceptance criteria, the change should be reverted or refined. Maintaining a test suite of representative inputs with known good outputs enables systematic regression testing.</p>
+</section>
+<section id="common-output-contract-failures" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="common-output-contract-failures"><span class="header-section-number">17.8</span> Common Output Contract Failures</h2>
+<p>Even well-specified output contracts can fail. Understanding common failure modes helps you design more robust contracts.</p>
+<p><strong>Format drift</strong> occurs when the model gradually deviates from the specified format over multiple outputs, particularly in multi-turn interactions. Mitigation: repeat the format specification periodically and include format examples.</p>
+<p><strong>Granularity creep</strong> occurs when outputs gradually become more or less detailed than specified. Mitigation: provide explicit length or depth constraints and validate against them.</p>
+<p><strong>Reasoning escape</strong> occurs when the model provides reasoning in places where only the answer was requested, or provides answers without reasoning when reasoning was requested. Mitigation: be explicit about when reasoning is required and when it is prohibited.</p>
+<p><strong>Silent truncation</strong> occurs when the model stops generating before completing the output, typically due to length constraints. Mitigation: instruct the model to indicate if it is about to truncate and specify the completion criteria.</p>
+</section>
+<section id="conclusion-contracts-enable-engineering" class="level2" data-number="17.9">
+<h2 data-number="17.9" class="anchored" data-anchor-id="conclusion-contracts-enable-engineering"><span class="header-section-number">17.9</span> Conclusion: Contracts Enable Engineering</h2>
+<p>Output contracts transform prompt engineering from a craft into an engineering discipline. By specifying format, granularity, completeness, and reasoning visibility explicitly, you create a target that can be aimed at, tested against, and iteratively improved. Contracts enable automated validation, regression testing, and systematic quality improvement.</p>
+<p>The discipline of output contracts also forces clarity about what you actually want. Many prompts produce unsatisfactory output not because the model failed but because the prompt designer had not clearly defined what success looked like. A well-specified output contract is as much a tool for clarifying your own requirements as it is for guiding the model.</p>
+<p>In the next chapter, we extend these ideas to multi-turn interactions, where output contracts must evolve across turns and the model must maintain state across an extended conversation.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch15-context-ordering-salience.html" class="pagination-link" aria-label="Context Ordering, Salience, and Dilution">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch17-multi-turn-refinement.html" class="pagination-link" aria-label="Multi-Turn Refinement and State Tracking">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

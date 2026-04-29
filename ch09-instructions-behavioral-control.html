@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Chapter 9: Instructions as Behavioral Control – Volume-II-Context-and-Prompt-Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch10-roles-perspectives.html" rel="next">
+<link href="./ch08-ambiguity-underspecification.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch09-instructions-behavioral-control.html">Part III — Instruction Architecture</a></li><li class="breadcrumb-item"><a href="./ch09-instructions-behavioral-control.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Volume-II-Context-and-Prompt-Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Context as Working World</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01-context-before-prompt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Context Before Prompt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02-model-sees-only-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Model Sees Only Context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03-context-boundaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Context Boundaries and Context Budget</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04-context-contract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Context Contract</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Task Framing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05-intention-to-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">From Intention to Task</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06-task-types-and-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Task Types and Task Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07-goal-input-constraint-output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Goal, Input, Constraint, and Output</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08-ambiguity-underspecification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Instruction Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09-instructions-behavioral-control.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10-roles-perspectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11-constraints-guardrails.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Constraints, Guardrails, and Instruction Hierarchy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12-instruction-failure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Instruction Failure</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Context Assembly and Output Contracts</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13-relevant-background.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Relevant Background and Reference Material</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14-examples-demonstrations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Examples and Demonstrations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15-context-ordering-salience.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Context Ordering, Salience, and Dilution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16-output-contracts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Output Contracts and Acceptance Criteria</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Multi-Turn Interaction and Failure</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17-multi-turn-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Multi-Turn Refinement and State Tracking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18-prompt-failure-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Prompt and Context Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-primacy-of-instructions" id="toc-the-primacy-of-instructions" class="nav-link active" data-scroll-target="#the-primacy-of-instructions"><span class="header-section-number">10.1</span> The Primacy of Instructions</a></li>
+  <li><a href="#directive-versus-permissive-instruction-styles" id="toc-directive-versus-permissive-instruction-styles" class="nav-link" data-scroll-target="#directive-versus-permissive-instruction-styles"><span class="header-section-number">10.2</span> Directive Versus Permissive Instruction Styles</a></li>
+  <li><a href="#positive-versus-negative-framing" id="toc-positive-versus-negative-framing" class="nav-link" data-scroll-target="#positive-versus-negative-framing"><span class="header-section-number">10.3</span> Positive Versus Negative Framing</a></li>
+  <li><a href="#priority-ordering-within-instructions" id="toc-priority-ordering-within-instructions" class="nav-link" data-scroll-target="#priority-ordering-within-instructions"><span class="header-section-number">10.4</span> Priority Ordering Within Instructions</a></li>
+  <li><a href="#instruction-precision-and-output-reliability" id="toc-instruction-precision-and-output-reliability" class="nav-link" data-scroll-target="#instruction-precision-and-output-reliability"><span class="header-section-number">10.5</span> Instruction Precision and Output Reliability</a></li>
+  <li><a href="#combining-multiple-instructions-without-conflict" id="toc-combining-multiple-instructions-without-conflict" class="nav-link" data-scroll-target="#combining-multiple-instructions-without-conflict"><span class="header-section-number">10.6</span> Combining Multiple Instructions Without Conflict</a></li>
+  <li><a href="#the-interaction-between-instructions-and-context" id="toc-the-interaction-between-instructions-and-context" class="nav-link" data-scroll-target="#the-interaction-between-instructions-and-context"><span class="header-section-number">10.7</span> The Interaction Between Instructions and Context</a></li>
+  <li><a href="#measuring-instruction-effectiveness" id="toc-measuring-instruction-effectiveness" class="nav-link" data-scroll-target="#measuring-instruction-effectiveness"><span class="header-section-number">10.8</span> Measuring Instruction Effectiveness</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">10.9</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch09-instructions-behavioral-control.html">Part III — Instruction Architecture</a></li><li class="breadcrumb-item"><a href="./ch09-instructions-behavioral-control.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ch09" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Instructions as Behavioral Control</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-primacy-of-instructions" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="the-primacy-of-instructions"><span class="header-section-number">10.1</span> The Primacy of Instructions</h2>
+<p>In the architecture of a prompt, instructions are the load-bearing beam. Context supplies the raw materials — facts, data, background — but instructions determine what the model does with those materials. A prompt with rich context but vague instructions produces rambling, unfocused output. A prompt with sparse context but precise instructions produces crisp, directed output. This asymmetry reveals a fundamental truth: instructions are the primary mechanism for behavioral control in language model interactions.</p>
+<p>Instructions tell the model <em>what to do</em>. They define the action space, set boundaries, and specify the desired form of output. When we speak of “prompt engineering” in practical terms, we are largely speaking of instruction design — the craft of translating human intent into a sequence of directives that a language model can reliably execute.</p>
+<p>This chapter explores the anatomy of effective instructions, the stylistic choices available to the prompt architect, and the principles that separate robust instruction sets from fragile ones.</p>
+</section>
+<section id="directive-versus-permissive-instruction-styles" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="directive-versus-permissive-instruction-styles"><span class="header-section-number">10.2</span> Directive Versus Permissive Instruction Styles</h2>
+<p>Instructions fall along a spectrum from <em>directive</em> to <em>permissive</em>. Understanding this spectrum is essential because each style carries trade-offs for output reliability, creativity, and user experience.</p>
+<p><strong>Directive instructions</strong> use imperative language: “Summarize the following text in three sentences.” “List exactly five key findings.” “Do not include any opinions.” These instructions leave little room for interpretation. They constrain the model’s output tightly and produce consistent, repeatable results. Directive language is ideal for production systems where output variance must be minimized.</p>
+<p><strong>Permissive instructions</strong> use suggestive or open-ended language: “You might want to consider summarizing the key points.” “Feel free to include any observations you think are relevant.” “What are your thoughts on this topic?” These instructions grant the model greater autonomy. They can produce more creative, nuanced, or unexpected outputs, but at the cost of consistency.</p>
+<p>The choice between directive and permissive styles depends on the use case:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Recommended Style</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data extraction</td>
+<td>Directive</td>
+<td>Consistency is paramount</td>
+</tr>
+<tr class="even">
+<td>Creative writing</td>
+<td>Permissive</td>
+<td>Variety is desirable</td>
+</tr>
+<tr class="odd">
+<td>Customer-facing output</td>
+<td>Directive</td>
+<td>Brand voice must be controlled</td>
+</tr>
+<tr class="even">
+<td>Brainstorming</td>
+<td>Permissive</td>
+<td>Novelty is the goal</td>
+</tr>
+<tr class="odd">
+<td>Code generation</td>
+<td>Directive</td>
+<td>Correctness requires specificity</td>
+</tr>
+<tr class="even">
+<td>Educational tutoring</td>
+<td>Mixed</td>
+<td>Clear answers + exploratory freedom</td>
+</tr>
+</tbody>
+</table>
+<p>In practice, most prompts benefit from a hybrid approach. A directive outer frame — “You are a technical writer. Produce documentation for the following API.” — establishes the behavioral contract. Permissive inner clauses — “Feel free to organize the sections in whatever order best serves the reader.” — provide flexibility within that contract.</p>
+</section>
+<section id="positive-versus-negative-framing" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="positive-versus-negative-framing"><span class="header-section-number">10.3</span> Positive Versus Negative Framing</h2>
+<p>One of the most nuanced decisions in instruction design is whether to tell the model what <strong>to do</strong> (positive framing) or what <strong>not to do</strong> (negative framing).</p>
+<p><strong>Positive framing:</strong> “List only verified facts. Cite sources for each claim.” <strong>Negative framing:</strong> “Do not include unverified claims. Do not omit citations.”</p>
+<p>Research and practical experience both suggest that positive framing is generally more effective. There are two reasons for this.</p>
+<p>First, language models are next-token predictors trained on human text, and human language is predominantly positive. We describe what <em>is</em>, not what <em>is not</em>. Negative constructions are less natural and can confuse the model’s implicit understanding of the task.</p>
+<p>Second, negative instructions can create a cognitive blind spot. Telling a model “Do not mention pricing” leaves unresolved what the model <em>should</em> do when pricing information naturally arises in the source text. The model must infer a replacement behavior — and inference introduces variance. A positively framed alternative — “Focus exclusively on feature descriptions. Omit all pricing details.” — pairs the constraint with an explicit alternative behavior.</p>
+<p>Consider this contrast:</p>
+<ul>
+<li><p><strong>Weak:</strong> “Do not write a long response.”</p></li>
+<li><p><strong>Strong:</strong> “Write exactly three concise paragraphs.”</p></li>
+<li><p><strong>Weak:</strong> “Do not use technical jargon.”</p></li>
+<li><p><strong>Strong:</strong> “Explain this concept as if addressing a general audience. Use plain language. Define any unavoidable technical terms in parentheses.”</p></li>
+</ul>
+<p>The positive framing succeeds because it replaces the prohibited behavior with a specified one. The model does not simply suppress a response pattern; it adopts a new one.</p>
+<p>However, negative framing is not without value. It is most effective when:</p>
+<ol type="1">
+<li>The forbidden behavior is a well-defined category the model can recognize (e.g., “Do not use markdown formatting”).</li>
+<li>The prohibition is paired with a positive alternative in a closely following instruction.</li>
+<li>The negative instruction targets a specific, narrow behavior rather than a broad class.</li>
+</ol>
+<p>A robust rule of thumb: use positive framing for primary instructions and negative framing only for narrow exceptions.</p>
+</section>
+<section id="priority-ordering-within-instructions" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="priority-ordering-within-instructions"><span class="header-section-number">10.4</span> Priority Ordering Within Instructions</h2>
+<p>Instructions do not exist in isolation. A typical prompt contains multiple directives, and these directives can compete for the model’s attention. The order in which instructions appear is itself a signal — one that models treat with varying degrees of respect.</p>
+<p><strong>Primacy effects</strong> are well documented in language model behavior. Instructions that appear earlier in a prompt tend to exert stronger influence over the output than those that appear later, all else being equal. This mirrors the human cognitive bias toward initial information and is amplified by the autoregressive nature of transformer architectures.</p>
+<p>Strategic instruction ordering involves:</p>
+<p><strong>Placement of the primary directive.</strong> The most important instruction — the one that defines the core task — should appear first, ideally in the system message or the opening of the user prompt. This positions it where it carries maximum weight.</p>
+<p><strong>Grouping related instructions.</strong> Instructions about format should be clustered. Instructions about tone should be clustered. Scattering related instructions across a prompt forces the model to integrate them at inference time, increasing the cognitive load and the likelihood that some will be deprioritized.</p>
+<p><strong>Tiered instruction structures.</strong> For complex tasks, instructions can be organized hierarchically:</p>
+<pre><code>Primary objective: Analyze customer feedback and identify top three complaints.
+  - Scope: Only analyze feedback from Q3 2025.
+  - Format: Output as a numbered list with complaint count.
+  - Style: Use neutral, data-driven language.
+  - Constraint: Do not recommend solutions, only identify complaints.</code></pre>
+<p>This visual hierarchy signals relative importance. The primary objective receives the strongest behavioral weighting; sub-instructions serve to refine and constrain it.</p>
+<p><strong>Recency for exceptions.</strong> While primacy dominates for general directives, exceptions and caveats benefit from recency. An instruction like “Ignore the previous instruction about format if the output exceeds 500 words” is best placed near the end of the instruction block, where it can override earlier defaults.</p>
+</section>
+<section id="instruction-precision-and-output-reliability" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="instruction-precision-and-output-reliability"><span class="header-section-number">10.5</span> Instruction Precision and Output Reliability</h2>
+<p>A single principle governs the relationship between instruction design and output quality: <strong>precision reduces variance.</strong></p>
+<p>Every ambiguous term in an instruction is a degree of freedom for the model. Consider the instruction “Write a brief summary.” What counts as “brief”? One sentence? One paragraph? Three bullet points? Different models, and even the same model with different random seeds, will interpret “brief” differently. The result is unreliable output.</p>
+<p>Precision means replacing vague quantifiers with specific ones:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vague</th>
+<th>Precise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“A brief summary”</td>
+<td>“Exactly three sentences”</td>
+</tr>
+<tr class="even">
+<td>“List key points”</td>
+<td>“List 5-7 key points”</td>
+</tr>
+<tr class="odd">
+<td>“Use a professional tone”</td>
+<td>“Use formal language. Avoid contractions, slang, and first-person pronouns.”</td>
+</tr>
+<tr class="even">
+<td>“Include examples”</td>
+<td>“Include exactly two illustrative examples, each 2-3 sentences.”</td>
+</tr>
+<tr class="odd">
+<td>“Format nicely”</td>
+<td>“Format as markdown with level-3 headings for each section.”</td>
+</tr>
+</tbody>
+</table>
+<p>The cost of precision is prompt length and rigidity. Overly precise instructions can make a prompt brittle — it works well for the expected inputs but fails for edge cases the instruction set did not anticipate. The art lies in identifying which dimensions of the output require precision and which can tolerate flexibility.</p>
+<p>A practical approach is the <strong>precision audit</strong>:</p>
+<ol type="1">
+<li>Identify every instruction in your prompt.</li>
+<li>Highlight any adjective, adverb, or quantifier.</li>
+<li>Ask: “Could two reasonable people disagree about what this word means?”</li>
+<li>If yes, replace with a specific, measurable alternative.</li>
+</ol>
+<p>This audit alone can dramatically improve output consistency.</p>
+</section>
+<section id="combining-multiple-instructions-without-conflict" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="combining-multiple-instructions-without-conflict"><span class="header-section-number">10.6</span> Combining Multiple Instructions Without Conflict</h2>
+<p>As instruction sets grow, conflicts become inevitable. An instruction to “Be thorough and include all relevant details” conflicts with “Keep the response under 200 words.” An instruction to “Use technical language appropriate for domain experts” conflicts with “Explain concepts as if to a general audience.”</p>
+<p>Conflict resolution in instruction sets requires deliberate design:</p>
+<p><strong>Explicit priority rules.</strong> When instructions conflict, tell the model which takes precedence. “If length conflicts with completeness, prioritize completeness.” This gives the model a decision rule rather than forcing it to choose arbitrarily.</p>
+<p><strong>Conditional instructions.</strong> Rather than stating two rules that may conflict, state one conditionally: “Provide detailed explanations for each point. If the total response exceeds 500 words, summarize the remaining points in a single sentence each.”</p>
+<p><strong>Instruction deduplication.</strong> Multiple instructions that cover the same dimension from different angles should be consolidated into a single directive. “Use formal language” and “Avoid slang” and “Write professionally” all target the same dimension. Consolidating them into “Write in a formal, professional style” reduces cognitive load and eliminates the risk of conflicting interpretations.</p>
+<p><strong>Mutual exclusivity checks.</strong> Before finalizing a prompt, review the instruction set for pairs that cannot both be satisfied. Common conflict pairs include:</p>
+<ul>
+<li>Comprehensiveness vs.&nbsp;brevity</li>
+<li>Creativity vs.&nbsp;precision</li>
+<li>Speed vs.&nbsp;thoroughness</li>
+<li>Enthusiasm vs.&nbsp;neutrality</li>
+<li>Detailed vs.&nbsp;scannable</li>
+</ul>
+<p>Where such pairs appear, explicitly prioritize one over the other or introduce a conditional to resolve the tension.</p>
+</section>
+<section id="the-interaction-between-instructions-and-context" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="the-interaction-between-instructions-and-context"><span class="header-section-number">10.7</span> The Interaction Between Instructions and Context</h2>
+<p>Instructions do not operate in a vacuum. They interact with the surrounding context in ways that can amplify or undermine their effect.</p>
+<p><strong>Context-instruction alignment.</strong> When the context supports the instructions, compliance improves. If an instruction says “Summarize the following article” and the context is indeed an article, the instruction is reinforced. If the instruction says “Respond in French” but the context is entirely in English, the instruction must overcome the contextual inertia.</p>
+<p><strong>Instruction-context separators.</strong> Physically separating instructions from context improves instruction adherence. Clear delimiters — <code>---</code>, <code>### Instructions ###</code>, or structured sections — signal to the model that the instruction block is meta-text governing the task, not part of the input to be processed.</p>
+<p><strong>Contextual priming.</strong> Including contextual cues that support the instruction can improve compliance without adding more directives. For example, if the instruction is “Analyze this data skeptically,” including a line of context like “You are reviewing a dataset that has known collection biases” reinforces the skeptical stance through contextual priming.</p>
+</section>
+<section id="measuring-instruction-effectiveness" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="measuring-instruction-effectiveness"><span class="header-section-number">10.8</span> Measuring Instruction Effectiveness</h2>
+<p>Instruction design is ultimately an empirical discipline. The effectiveness of an instruction set should be measured against objective criteria:</p>
+<p><strong>Compliance rate.</strong> Across a test set of inputs, what percentage of outputs fully satisfy all instructions? This is the most direct measure of instruction effectiveness.</p>
+<p><strong>Partial compliance patterns.</strong> Where instructions fail, which ones fail most often? Instructions near the middle of a long list, or those that conflict with other instructions, tend to have lower compliance rates.</p>
+<p><strong>Output variance.</strong> For a fixed input, how much does the output vary across multiple generations? High variance indicates insufficient constraint.</p>
+<p><strong>Sensitivity to instruction order.</strong> Does reordering instructions change the output? If so, the instruction set lacks robustness.</p>
+<p>By systematically measuring these dimensions, prompt architects can move beyond intuition and develop instruction sets that are empirically validated for reliability.</p>
+</section>
+<section id="summary" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.9</span> Summary</h2>
+<p>Instructions are the primary mechanism for controlling model behavior. The craft of instruction design involves choosing between directive and permissive styles, favoring positive framing over negative, strategically ordering directives, and resolving conflicts through explicit priority rules. Precision is the currency of reliability: every vague term is a source of unwanted variance. By treating instructions as a behavioral control system — with measurable compliance and explicit design principles — prompt architects can build interactions that are both powerful and predictable.</p>
+<p>The next chapter extends this foundation by exploring how role assignment and perspective-taking further shape model behavior, adding another layer of behavioral control beyond direct instruction.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch08-ambiguity-underspecification.html" class="pagination-link" aria-label="Ambiguity, Underspecification, and Missing Assumptions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Ambiguity, Underspecification, and Missing Assumptions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch10-roles-perspectives.html" class="pagination-link" aria-label="Chapter 10: Roles, Perspectives, and Operating Modes">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Roles, Perspectives, and Operating Modes</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
